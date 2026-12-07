@@ -5,15 +5,13 @@ weight: 1
 author: Dr Graeme Stuart
 ---
 
-In this exercise we will build a small app for keeping lists.
-Every user will have their own lists, every list will have items, and an item can be ticked off when it is done.
+Over the coming weeks we will build a lists-and-items app.
+We start with a server-rendered app, where every change reloads the whole page, and work towards a list page that updates without reloading, using asynchronous requests.
 
 <!--more-->
 
-> This exercise is a revision of CTEC2712, so it moves quickly.
-> You know the pieces already: a router, controllers, views and models, forms that post and redirect, sessions, guards, ownership and validation.
-> The new part is that we will add a small stylesheet as we go, and write only the CSS that each page needs.
-> Start from the starter code, and commit your work after every step.
+This first exercise is a revision of the Deno MVC stack from CTEC2712.
+We will give each user their own lists, give each list items that can be ticked off, and do it with plain HTML forms and a little CSS.
 
 ## Learning objectives
 
@@ -26,27 +24,44 @@ By the end of this exercise you should be able to:
 - Pull a repeated piece of markup into a partial when it is used a second time
 - Write a small stylesheet with custom properties, and add to it one page at a time
 
-## The starting point {#starting-point}
+## Getting started {#getting-started}
 
-The starter is an app that can already sign people up, sign them in and out, and show an account page.
-It has no CSS at all, and no lists.
-Start the server in development mode.
+<!-- The template https://github.com/CTEC3705/deno-starter is still private, so students can't use it until it's public. -->
+
+Create your own repository from the [Deno starter][deno starter] template.
+
+Open [https://github.com/CTEC3705/deno-starter][deno starter], click **Use this template**, then **Create a new repository**.
+Give it a name and create it. GitHub gives you a fresh history from the default branch.
+
+Clone your new repository and open the folder.
+
+The README in the starter tells you how to run it.
 
 ```bash {linenos=false}
 deno task db:reset
 deno task dev
 ```
 
-Visit [http://localhost:8000/signin][sign in].
-You can sign in as **testUser1** with the password **testUser1!**, or as **testUser2** with the password **testUser2!**.
+Then open [http://localhost:8000][home].
 
-{{<figure src="images/signin-unstyled.webp" alt="The sign in page with no styles. The heading is in a serif font, the fields and button sit in one line and the footer is right under the form." caption="The starter has no CSS, so every page looks like a default browser page.">}}
+Sign in as **testUser1** with the password **testUser1!**. There is also **testUser2** / **testUser2!**.
+Try signing out, signing up a new account, and signing in again.
 
+{{<figure src="images/starter-home.webp" alt="The starter home page with no styles. Blue Home and sign in links sit above a serif Home heading, the sentence Sign in or sign up to get started, and a copyright line." caption="The starter has no CSS, so every page looks like a default browser page.">}}
+
+
+The starter is last year's Bookshelves app with the books, shelves and CSS taken out.
+What remains is a router, helpers for rendering a page, redirecting and showing a flash message, sign-up and sign-in, and `requireUser` to guard a route.
+There is a `postButton` partial for a form with one button, and folders for models, views and controllers.
+The [README][deno starter] is the place to look when you need the details.
+
+Commit your work after every step in this exercise.
 
 ## A small stylesheet {#stylesheet}
 <!-- Step: Add a small stylesheet -->
 
-Our pages look like documents from the 1990s, so we will fix that before we build anything else.
+The starter has no CSS, so every page looks like a default browser page.
+We will fix that before we build anything else.
 The starter already serves everything in the **public** folder from `/assets/`, so a stylesheet needs no new route.
 Create **public/styles.css**.
 
@@ -2882,8 +2897,10 @@ If you add motion, think about people who have asked their system to reduce it.
 
 > If you make changes, keep them on a separate git branch, so that your code is the same as the starting point of the next exercise.
 
+[home]: http://localhost:8000
 [sign in]: http://localhost:8000/signin
 [lists]: http://localhost:8000/
+[deno starter]: https://github.com/CTEC3705/deno-starter
 [list 1]: http://localhost:8000/lists/1
 [list 99]: http://localhost:8000/lists/99
 [custom properties]: https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties
