@@ -1,0 +1,19 @@
+baseURL = 'https://ctec3705.github.io/'
+theme = 'module'
+
+[languages.en]
+    locale = 'en-gb'
+
+[markup]
+    [markup.highlight]
+        _merge = "shallow"
+    [markup.goldmark]
+        [markup.goldmark.renderer]
+            unsafe = true
+        [markup.goldmark.renderHooks]
+            [markup.goldmark.renderHooks.link]
+                useEmbedded = "fallback"
+
+[params]
+    moduleName = 'Advanced Web Development'
+    moduleCode = 'CTEC3705'

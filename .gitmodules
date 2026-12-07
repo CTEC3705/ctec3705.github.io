@@ -1,0 +1,3 @@
+[submodule "themes/module"]
+	path = themes/module
+	url = https://github.com/ggstuart/Module.git
