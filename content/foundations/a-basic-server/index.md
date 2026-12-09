@@ -24,7 +24,7 @@ By the end of this exercise you should be able to:
 - Answer `404 Not Found` for other people's lists, with a guard that checks the thing a route is about
 - Validate a form with a schema, and show the problem next to the field that caused it
 - Pull a repeated piece of markup into a partial when it is used a second time
-- Write a small stylesheet with custom properties, and add to it one page at a time
+- Fix layout and styling problems one at a time with small CSS changes, and say which CSS idea each change uses
 
 ## Getting started {#getting-started}
 
@@ -59,186 +59,45 @@ The [README][deno starter] is the place to look when you need the details.
 
 Commit your work after every step in this exercise.
 
-## A small stylesheet {#stylesheet}
-<!-- Step: Add a small stylesheet -->
+## How we will add CSS {#css-steps}
 
-The starter has no CSS, so every page looks like a default browser page.
-We will fix that before we build anything else.
+CSS is easiest to learn one problem at a time.
+So we won't write a stylesheet up front.
+Instead, we will fix whatever problem on the page is most distracting, and then look again.
+Each CSS step in this exercise has the same shape:
+
+1. A screenshot of the page before the change, and what is wrong with it, in plain words.
+2. Why it looks like that, and what CSS will fix it.
+3. The change, usually ten or twenty lines.
+4. A screenshot afterwards, and the next problem that we can see now.
+
+Each CSS step also names the CSS idea that it uses, such as the box model, inheritance or specificity.
+These are the ideas that make CSS predictable, and we will come back to them in the lectures.
+
+Big layout problems come first, because they are the hardest to ignore.
+Smaller things, such as colours and spacing, come later, when we are looking at the part of the page they belong to.
+If you spot a problem that we don't fix, that's fine: we will come back to the app in the next exercises.
+
+## Lay out the page {#layout}
+<!-- Step: Add a stylesheet that lays out the page -->
+
+Visit [http://localhost:8000/signin][sign in].
+
+{{<figure src="images/step00-signin.webp" alt="The starter sign in page with no styles. The Home and sign in links are stacked at the top left, the form runs along one line, and the copyright line sits just under the form." caption="Before: the starter has no stylesheet.">}}
+
+
+The page has no shape.
+The footer sits wherever the content happens to end, half way up the window, and on a wide screen a long line of text would stretch from one side of the window to the other, which is hard to read.
+
+There is no CSS yet, so the browser puts each block element under the one before, as tall as its content and as wide as the window.
+This is called **flow layout**.
+We want two things that flow layout won't give us: a footer at the bottom of the window, and content in a column of a readable width.
+
 The starter already serves everything in the **public** folder from `/assets/`, so a stylesheet needs no new route.
-Create **public/styles.css**.
-
-**public/styles.css**
-```css{hl_lines="1-145"}
-/* Start from the same box model everywhere, and take out the browser's default gaps */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-body,
-h1,
-p,
-ul {
-    margin: 0;
-}
-
-/* Form controls use the page font, not the browser's own */
-input,
-button {
-    font: inherit;
-}
-
-/* Every colour, space and size we use is named here, so we can change it in one place */
-:root {
-    --text: #222222;
-    --muted: #555555;
-    --background: #f4f4f5;
-    --surface: #ffffff;
-    --border: #cccccc;
-    --highlight: #d9480f;
-    --highlight-wash: #fbd9c9;
-    --danger: #9b1c1c;
-
-    --space-s: 0.5rem;
-    --space-m: 1rem;
-    --space-l: 2rem;
-    --radius: 0.5rem;
-    --font: system-ui, sans-serif;
-}
-
-body {
-    font-family: var(--font);
-    line-height: 1.5;
-    color: var(--text);
-    background: var(--background);
-}
-
-h1 {
-    font-size: 2rem;
-    font-weight: 500;
-}
-
-a {
-    color: inherit;
-    text-decoration-color: var(--highlight);
-    text-decoration-thickness: 2px;
-}
-
-input:is(:not([type]), [type="password"]) {
-    padding: var(--space-s);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: inherit;
-}
-
-input[aria-invalid="true"] {
-    border-color: var(--danger);
-}
-
-button {
-    padding-block: 0.25rem;
-    padding-inline: var(--space-m);
-    border: 1px solid var(--highlight);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: inherit;
-    cursor: pointer;
-}
-
-/* Anything you can tab to gets a highlight outline */
-:focus-visible {
-    outline: 2px solid var(--highlight);
-    outline-offset: 2px;
-}
-
-[id$="-error"] {
-    color: var(--danger);
-}
-
-/* The page is a column at least as tall as the window.
-   Main grows to fill it, so the footer stays at the bottom */
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-body > * {
-    padding: var(--space-s) var(--space-m);
-}
-
-body > header,
-body > footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-m);
-    background: var(--surface);
-    border-block: 1px solid var(--border);
-}
-
-main {
-    flex-grow: 1;
-    width: 100%;
-    max-width: 50rem;
-    margin-inline: auto;
-    padding-block: var(--space-l);
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-m);
-}
-
-nav a[aria-current="page"] {
-    text-decoration-thickness: 4px;
-}
-
-#flash {
-    border-inline-start: 4px solid var(--highlight);
-    background: var(--highlight-wash);
-}
-
-/* Sign in and sign up: the labels, fields and button stack in a narrow column */
-.auth {
-    display: grid;
-    gap: var(--space-s);
-    max-width: 24rem;
-}
-
-.auth button {
-    justify-self: start;
-}
-```
-
-
-The file has these parts.
-
-- A few resets. `box-sizing: border-box` makes widths include padding and borders, the margins we don't want are removed and form controls use the page font.
-- A set of [custom properties][custom properties] on `:root`. Every colour, space and size that we use later is named here, so we can change it in one place. The highlight colour is `--highlight`.
-- Rules for the elements on every page: the body, headings, links, fields, buttons and the focus outline. The `[id$="-error"]` rule colours any element whose `id` ends with `-error`, which is how our forms mark their error messages.
-- The shape of the page. The body is a column at least as tall as the window, `main` grows to fill it so the footer stays at the bottom, and `main` is centred with a maximum width.
-- A rule each for the nav, the flash message and the `auth` class that we meet below.
-
-Link the stylesheet from the layout.
+Link it from the layout, so that every page loads it.
 
 **server/views/layout.js**
-```JavaScript{hl_lines="16"}
-import { html } from "../tools/html.js";
-import { postButton } from "./partials/postButton.js";
-
-export function layout(content, ctx) {
-    const { data, url, user } = ctx;
-    const title = data.title ?? "Home";
-
-    return html`
-        <!DOCTYPE html>
-        <html lang="en">
+```JavaScript{hl_lines="6"}
             <head>
                 <meta charset="utf-8">
                 <title>${title}</title>
@@ -246,127 +105,334 @@ export function layout(content, ctx) {
                 <link rel="icon" href="/assets/icon.svg">
                 <link rel="stylesheet" href="/assets/styles.css">
             </head>
-            <body>
-                <header>
-                    <a href="/">Home</a>
-                    <nav>
-                        ${authLinks(user, url.pathname)}
-                    </nav>
-                </header>
-                ${flashMessage(data.flash)}
-                <main>
-                ${content}
-                </main>
-                <footer>
-                    ${userMessage(user)}
-                    <p>&copy; CTEC3705</p>
-                </footer>
-            </body>
-        </html>
-    `;
+```
+
+
+Create **public/styles.css**.
+
+**public/styles.css**
+```css{hl_lines="1-16"}
+/* The page is a column: header, main and footer.
+   main grows to fill the space, so the footer sits at the bottom */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
 }
 
-function flashMessage(flash) {
-    return flash ? html`<p id="flash" role="status" tabindex="0">${flash}</p>` : "";
-}
-
-function userMessage(user) {
-    return user ? html`<p>Signed in as '${user.username}'</p>` : "";
-}
-
-function authLinks(user, path) {
-    if (!user) return navLink("/signin", "sign in", path);
-    return html`
-        ${navLink("/account", "account", path)}
-        ${postButton("/signout", "sign out")}
-    `;
-}
-
-// A header link, marked as the current page when it matches the path exactly
-function navLink(href, content, path) {
-    return html`<a href="${href}" aria-current="${
-        href === path ? "page" : "false"
-    }">${content}</a>`;
+/* Keep lines of text short enough to read, in the middle of the page */
+main {
+    flex-grow: 1;
+    width: 100%;
+    max-width: 50rem;
+    margin-inline: auto;
 }
 ```
 
 
-The sign in and sign up forms are the only forms we have, and we want their labels, fields and button to stack in a narrow column.
-Give both forms a class, `auth`, and the stylesheet has a rule for it.
+- `display: flex` with `flex-direction: column` makes the body a column of its three children: the header, `main` and the footer.
+- `min-height: 100vh` makes the body at least as tall as the window, and `flex-grow: 1` lets `main` take all the spare height, which pushes the footer to the bottom.
+- `max-width` stops `main` growing wider than `50rem`, about 75 characters of text. `margin-inline: auto` shares the spare width equally between its left and right margins, which centres it.
+- Inside a flex column, an element with automatic margins shrinks to fit its content, so `width: 100%` asks it to fill the row first.
+
+**CSS idea:** flex layout, in a column, and automatic margins.
+
+{{<figure src="images/step01-signin.webp" alt="The sign in page after the change. The content is in a centred column and the copyright line is at the bottom of the window. The Home and sign in links are still stacked at the top left." caption="After: the footer is at the bottom and the content is in a centred column.">}}
+
+
+Open your browser's developer tools and look at the **Network** tab: `styles.css` should load with a status of `200`.
+Make the window wider and narrower, and watch the column.
+
+Now sign in. The header has three things in it, and they are stacked on top of each other.
+
+## Put the header and footer in a row {#header-row}
+<!-- Step: Put the header and footer in a row -->
+
+{{<figure src="images/step01-home.webp" alt="The home page for testUser1. The Home link, the account link and the sign out button are stacked at the top left. The footer lines, Signed in as testUser1 and the copyright, are stacked at the bottom." caption="Before: the header and footer are stacked.">}}
+
+
+The header should be a bar across the top, with the name of the site at one end and the links at the other.
+Instead its parts are piled up in the corner, and so are the two lines of the footer.
+
+The sign out button is inside a form, and a form is a block, so in flow layout it starts a new line.
+The paragraphs in the footer are blocks too.
+A flex container puts its children side by side in a row instead, whatever kind of element they are.
+Add this to the end of **public/styles.css**.
+
+```css
+/* The header and footer are rows: one thing at each end */
+body > header,
+body > footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* The nav links and the sign out button sit side by side */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+```
+
+
+- `body > header` means a `header` that is a child of the body. The pages have headers of their own inside `main`, and we don't want to change those.
+- `justify-content: space-between` puts the spare room between the children, so the first is at one end and the last at the other. `align-items: center` lines them up across the middle of the row.
+- `gap` keeps the children apart, and `flex-wrap: wrap` lets them move onto a second line when the window is narrow.
+- The nav is a row too, so the account link and the sign out button sit side by side.
+
+**CSS idea:** flex layout, in a row: the main axis and the cross axis.
+
+{{<figure src="images/step02-home.webp" alt="The home page after the change. The Home link is at the top left and the account link and sign out button are at the top right. The two footer lines are at the bottom left and bottom right. The header and footer touch the edges of the window." caption="After: the header and footer are rows.">}}
+
+
+Make the window narrow and check that the header wraps onto two lines.
+
+Look at the edges of the window. The header and footer touch them.
+
+## Keep away from the edges {#edges}
+<!-- Step: Keep everything away from the edges of the window -->
+
+This is the page as in the screenshot above.
+
+The links and the footer text are right against the edges of the window.
+On a phone the content of `main` would be too, because there `main` is as wide as the window.
+
+Each element is a box, and its **padding** is the space between its content and its edge.
+We can give every child of the body some padding.
+
+There is a catch.
+`main` has `width: 100%`, and by default padding is added on top of the width, so `main` would become wider than the window and the page would scroll sideways on a phone.
+`box-sizing: border-box` changes the rule, so the width includes the padding and the border.
+Most stylesheets set it for every element, and so will we.
+Add this to the end of **public/styles.css**.
+
+```css
+/* Padding and borders count inside an element's width, not on top of it */
+* {
+    box-sizing: border-box;
+}
+
+/* Keep everything away from the edges of the window */
+body > * {
+    padding: 0.5rem 1rem;
+}
+```
+
+
+- `*` matches every element, so all our boxes are measured the same way, including the form controls that we will add later.
+- `body > *` matches every child of the body: the header, `main`, the footer and, later, a message under the header.
+- `padding: 0.5rem 1rem` is half a line of padding at the top and bottom, and a whole line at the sides.
+
+**CSS idea:** the box model: content, padding, border and margin, and `box-sizing`.
+
+{{<figure src="images/step03-home.webp" alt="The home page after the change. The header, the content and the footer all have a little space between them and the edges of the window." caption="After: everything has room.">}}
+
+
+Open the developer tools, pick `main` with the element picker and look at the box model diagram in the **Computed** or **Layout** panel.
+Turn on the device toolbar, choose a phone, and check that the page doesn't scroll sideways.
+
+Now that the layout is settled, the text stands out. It is in an old-fashioned serif font.
+
+## Use a clear font {#font}
+<!-- Step: Use a clear font everywhere -->
+
+{{<figure src="images/step03-signin.webp" alt="The sign in page. All the text is in a serif font, and the text in the fields and the button is smaller than the rest." caption="Before: the browser's default fonts.">}}
+
+
+The browser's default font is a serif font, which is harder to read on a screen, and the lines are close together.
+The inputs and the button use a different, smaller font again.
+
+Many CSS properties, including the font properties, are **inherited**: when we set them on an element, its children get the same value unless something says otherwise.
+So we only need to set the font once, on the body.
+Form controls are the exception: the browser gives them a font of their own, so we ask them to inherit it.
+Add this to the end of **public/styles.css**.
+
+```css
+/* A clear font for the whole page; children inherit it from the body */
+body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+/* Form controls don't inherit the font unless we ask */
+input,
+button {
+    font: inherit;
+}
+```
+
+
+- `system-ui` is the font that the computer uses for its own menus and windows, and `sans-serif` is the fallback.
+- `line-height: 1.5` puts more space between the lines, which makes paragraphs easier to read.
+- `font: inherit` sets every font property of inputs and buttons to the value of their parent.
+
+**CSS idea:** inheritance.
+
+{{<figure src="images/step04-signin.webp" alt="The sign in page after the change. All the text, including the fields and the button, is in a clear sans-serif font. The form still runs along one line." caption="After: one clear font.">}}
+
+
+Pick one of the paragraphs with the element picker. In the **Computed** panel, `font-family` says that it is inherited from `body`.
+
+The sign in form is hard to read now that we can see it properly. Its fields wrap wherever they happen to fit.
+
+## Stack the sign in fields {#stack}
+<!-- Step: Put each sign in and sign up field on its own line -->
+
+This is the sign in page as in the screenshot above.
+
+The labels, fields and button of a form should be in a column, so that you can read down it.
+Instead they run along a line, and on a narrow screen they would wrap in odd places.
+
+Labels, inputs and buttons are **inline** elements, so in flow layout they sit side by side like words in a sentence.
+A **grid** with one column puts each child of the form in a row of its own, with a gap between the rows.
+
+We will want forms like this again, so we will make a class we can reuse, called `stack`.
+Give the sign in form the class.
 
 **server/views/signin.js**
-```JavaScript{hl_lines="11"}
-import { html } from "../tools/html.js";
-
-export function signinView(ctx) {
-    const { data: { errors, values } } = ctx;
-    return html`
-        <section>
-            <header>
-                <h1>Sign in</h1>
-                <p>Don't have an account? <a href="/signup">sign up</a> to gain access.</p>
-            </header>
-            <form method="POST" class="auth">
-                <span id="credentials-error">${errors?.credentials ?? ""}</span>
-                <label for="username">Username</label>
-                <input id="username" name="username" autocomplete="username" value="${values
-                    ?.username ?? ""}"
-                    aria-describedby="credentials-error username-error" aria-invalid="${Boolean(
-                        errors?.username,
-                    )}">
-                <span id="username-error">${errors?.username ?? ""}</span>
-                <label for="password">Password</label>
-                <input id="password" type="password" name="password" autocomplete="current-password"
-                    aria-describedby="credentials-error password-error" aria-invalid="${Boolean(
-                        errors?.password,
-                    )}">
-                <span id="password-error">${errors?.password ?? ""}</span>
-                <button>sign in</button>
-            </form>
-        </section>
-    `;
-}
+```JavaScript
+            <form method="POST" class="stack">
 ```
 
+
+Do the same for the sign up form.
 
 **server/views/signup.js**
-```JavaScript{hl_lines="11"}
-import { html } from "../tools/html.js";
+```JavaScript
+            <form method="POST" class="stack">
+```
 
-export function signupView(ctx) {
-    const { data: { errors, values } } = ctx;
-    return html`
-        <section>
-            <header>
-                <h1>Sign up</h1>
-                <p>Already have an account? <a href="/signin">sign in</a> to gain access.</p>
-            </header>
-            <form method="POST" class="auth">
-                <label for="username">Username</label>
-                <input id="username" name="username" autocomplete="username" value="${values
-                    ?.username ?? ""}"
-                    aria-describedby="username-error" aria-invalid="${Boolean(errors?.username)}">
-                <span id="username-error">${errors?.username ?? ""}</span>
-                <label for="password">Password</label>
-                <input id="password" type="password" name="password" autocomplete="new-password"
-                    aria-describedby="password-error" aria-invalid="${Boolean(errors?.password)}">
-                <span id="password-error">${errors?.password ?? ""}</span>
-                <button>sign up</button>
-            </form>
-        </section>
-    `;
+
+Add this to the end of **public/styles.css**.
+
+```css
+/* A reusable column: each child on its own line, evenly spaced */
+.stack {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 24rem;
+}
+
+.stack button {
+    justify-self: start;
 }
 ```
 
 
-Visit [http://localhost:8000/signin][sign in].
+- `display: grid` with no columns set makes one column, with one row for each child.
+- `gap` puts space between the rows, and `max-width` stops the fields becoming too wide on a wide screen.
+- In a grid, children stretch across the column. `justify-self: start` stops the button stretching, so it keeps its natural width.
 
-{{<figure src="images/signin-styled.webp" alt="The sign in page with styles. The header and footer are white bars, the page is a light grey and the username and password fields are stacked above an outlined sign in button." caption="The same page with a stylesheet.">}}
+**CSS idea:** grid layout, and a reusable class.
+
+{{<figure src="images/step05-signin.webp" alt="The sign in page after the change. The labels, fields and button are in a single column, one under the other." caption="After: the form is a column.">}}
 
 
-Check that the sign in page and the sign up page look like this.
-Open your browser's developer tools and look at the **Network** tab: `styles.css` should load with a status of `200`.
-Resize the window and see how the header wraps.
+Check that the sign up page looks the same.
+Pick the form and look for the **grid** badge next to it in the **Elements** panel. Click it to see the grid's lines on the page.
+
+Now sign in. A message appears under the header, but it is easy to miss.
+
+## Give the page a main colour {#colour}
+<!-- Step: Give the page a main colour -->
+
+{{<figure src="images/step05-home.webp" alt="The home page for testUser1. It is black text on white with default blue links. The header has no background, and nothing on the page has a colour of its own." caption="Before: the page has no colour of its own.">}}
+
+
+The page works and the layout is settled, but it is uninspiring.
+It is black on white with the browser's default blue and purple links, and nothing tells you where the header ends or what this app is.
+
+The browser has no design of its own, only defaults.
+Colour is a decision that we have to make, and a small set of colours is easier to live with than many.
+We will start with one main colour, a deep blue, and use it in two places: for the links and for a bar behind the header.
+
+A colour that is used in more than one place should have a name, so that we can change it in one place and nothing gets out of step.
+A **custom property** is a name for a value.
+Its name starts with `--`, we set it on `:root`, which is the `html` element, and every element can read it with `var()`.
+Add this to the end of **public/styles.css**.
+
+```css
+/* Our main colour, named so that we can use it in more than one place */
+:root {
+    --brand: #1e3a8a;
+}
+
+/* Links are in the brand colour */
+a {
+    color: var(--brand);
+}
+
+/* The header is a bar in the brand colour, with white text */
+body > header {
+    background: var(--brand);
+    color: white;
+}
+
+/* A link on the bar must not be the bar's own colour: take the white text instead */
+body > header a {
+    color: inherit;
+}
+```
+
+
+- `--brand` is our blue. `#1e3a8a` has a contrast ratio of 10.4 to 1 against white, so it is easy to read as link text, and white text on it has the same ratio. The accessibility guidelines ask for at least 4.5 to 1.
+- `a` matches every link and makes it the brand colour.
+- `body > header` is the bar. It gets the brand colour as a background and white text.
+- A link in the bar would now be blue on blue, because `body > header a` is more **specific** than `a`: it names two elements and a child relationship, and the more specific rule wins. `color: inherit` makes those links take the header's white text instead.
+
+**CSS ideas:** custom properties, and specificity.
+
+{{<figure src="images/step06-home.webp" alt="The home page after the change. The header is a dark blue bar with white links and a white sign out button. The links in the page are dark blue." caption="After: a blue header bar and blue links.">}}
+
+
+Pick a link in the bar with the element picker. In the **Styles** panel, the rule for `a` is crossed out, because the more specific rule for `body > header a` won.
+
+The page now has an identity.
+The flash message that appears after you sign in is still easy to miss.
+
+## Make the flash message stand out {#flash}
+<!-- Step: Make the flash message stand out -->
+
+{{<figure src="images/step06-flash.webp" alt="The home page just after signing in, with the navy header bar. A line saying Signed in as testUser1 sits under the header and looks like any other paragraph." caption="Before: the flash message looks like ordinary text.">}}
+
+
+The starter shows a flash message after you sign in, sign up or sign out.
+It is meant to tell you that something happened, but it looks like any other paragraph, so most people won't notice it.
+
+The message is a paragraph with `id="flash"`.
+Every box can have a background and a border, and a pale background with a thick bar down one side is a common way to make a message stand out.
+We will use a pale yellow and an amber, which sit well with the blue.
+Add this to the end of **public/styles.css**.
+
+```css
+/* Make the flash message stand out */
+#flash {
+    background: #fffbeb;
+    border-left: 0.5rem solid #fbbf24;
+}
+```
+
+
+`#flash` matches the element whose `id` is `flash`.
+The message is a child of the body, so it already has padding from the **Keep away from the edges** step.
+Its text is black on a pale yellow, which has a contrast ratio of 20 to 1. The amber bar only decorates the message, and the words carry the meaning.
+
+**CSS idea:** the box model: background and border.
+
+The amber is a second colour that we expect to use again.
+We will give it a name when it is used a second time.
+
+{{<figure src="images/step07-flash.webp" alt="The home page just after signing in. The Signed in as testUser1 message is in a pale yellow band with an amber bar down its left edge, under the blue header." caption="After: the flash message stands out.">}}
+
+
+Reload the page. The message goes, because a flash message is only shown once.
+
+That is enough CSS for the starter pages. Now we can build the app.
 
 ## A page for lists {#lists-page}
 <!-- Step: Send guests to sign in and give signed-in users a lists page -->
@@ -423,7 +489,7 @@ export function listsView() {
 
 
 **server/views/home.js** is no longer used, so delete it.
-In the layout, rename the site from "Home" to "Lists", give the brand link a class, and add a lists link to the nav for signed-in users.
+In the layout, rename the site from "Home" to "Lists", and add a lists link to the nav for signed-in users.
 
 **server/views/layout.js**
 ```JavaScript{hl_lines="6 20 49"}
@@ -446,7 +512,7 @@ export function layout(content, ctx) {
             </head>
             <body>
                 <header>
-                    <a href="/" class="brand">Lists</a>
+                    <a href="/">Lists</a>
                     <nav>
                         ${authLinks(user, url.pathname)}
                     </nav>
@@ -490,21 +556,80 @@ function navLink(href, content, path) {
 ```
 
 
-The brand link gets a rule of its own. Add this to the end of **public/styles.css**.
+Check that visiting [http://localhost:8000/][lists] when you are signed out takes you to the sign in page, and that when you are signed in you see the **Your lists** heading.
 
-```css
-.brand {
-    font-size: 1.5rem;
-    font-weight: 600;
-    text-decoration: none;
+{{<figure src="images/step08-home.webp" alt="The lists page for testUser1. It has a Your lists heading and a short sentence. The header has a small underlined Lists link on the left and lists, account and sign out on the right." caption="The lists page is a heading for now.">}}
+
+
+Look at the header. There are two links called **Lists** and **lists**, and they look the same.
+
+## Make the site name stand out {#brand}
+<!-- Step: Make the site name look like a name, not a link -->
+
+This is the lists page as in the screenshot above, with its small underlined **Lists** link at the left of the header.
+
+The name of the site at the left of the header should look like a name.
+Now that the nav has a **lists** link too, it looks like just another link, and the white-on-blue bar needs something to catch the eye.
+
+A second colour will do that.
+We will use an amber, `#fbbf24`, which has a contrast ratio of 6.2 to 1 on our blue, so it is readable as text on the bar.
+It is also the amber of the flash message, so this is its second use, and it gets a name of its own.
+Add `--accent` to the rule for `:root`, and use it in the flash message.
+
+**public/styles.css**
+```css{hl_lines="3"}
+:root {
+    --brand: #1e3a8a;
+    --accent: #fbbf24;
 }
 ```
 
 
-Check that visiting [http://localhost:8000/][lists] when you are signed out takes you to the sign in page, and that when you are signed in you see the **Your lists** heading, with a bigger **Lists** at the left of the header.
+**public/styles.css**
+```css{hl_lines="3-4"}
+#flash {
+    background: #fffbeb;
+    border-left: 0.5rem solid var(--accent);
+}
+```
 
-{{<figure src="images/lists-stub.webp" alt="The lists page for testUser1. It has a Your lists heading and a short sentence, and nothing else. The header has a large Lists brand on the left and lists, account and sign out on the right." caption="The lists page is a heading for now.">}}
 
+We need a way to pick out the link, so give it a class, `brand`.
+
+**server/views/layout.js**
+```JavaScript{hl_lines="3"}
+            <body>
+                <header>
+                    <a href="/" class="brand">Lists</a>
+                    <nav>
+                        ${authLinks(user, url.pathname)}
+                    </nav>
+                </header>
+```
+
+
+Add this to the end of **public/styles.css**.
+
+**public/styles.css**
+```css{hl_lines="1-5"}
+.brand {
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--accent);
+}
+```
+
+
+- `.brand` matches any element with the class `brand`. It makes the text bigger and bold, and `text-decoration: none` takes away the underline.
+- The text is amber. A rule for `body > header a` already makes links in the bar white, so why does this rule win? A class selector is more **specific** than any number of element names, so `.brand` beats it.
+
+**CSS ideas:** specificity again, and reusing a custom property.
+
+{{<figure src="images/step09-home.webp" alt="The lists page after the change. Lists at the left of the header is bigger and bold, with no underline." caption="After: the site name looks like a name.">}}
+
+
+Pick the brand link in the developer tools. In the **Styles** panel, the rule for `body > header a` is crossed out, because `.brand` is more specific.
 
 ## Lists in the database {#lists-table}
 <!-- Step: Create the lists table and seed some lists -->
@@ -693,85 +818,68 @@ export function listsView(ctx) {
 
 Visit [http://localhost:8000/][lists] as **testUser1**.
 
-{{<figure src="images/lists-bullets.webp" alt="The lists page with two links under the heading, Shopping and Coursework, in a default bullet list." caption="The lists are a plain bullet list of links.">}}
+{{<figure src="images/step11-home.webp" alt="The lists page with two links under the heading, Shopping and Coursework, in a small bullet list." caption="The lists are a plain bullet list of links.">}}
 
 
 The links go to pages that don't exist yet.
 Click one.
 
-{{<figure src="images/list-not-found.webp" alt="A page with a Not found heading and the sentence The requested resource was not found." caption="A list has no page yet, so the link leads to Not found.">}}
+{{<figure src="images/step11-notfound.webp" alt="A page with a Not found heading and the sentence The requested resource was not found." caption="A list has no page yet, so the link leads to Not found.">}}
 
 
 Check that **testUser1** sees **Shopping** and **Coursework**, and that **testUser2** sees only **Weekend**.
 
-## Styling the lists {#style-lists}
-<!-- Step: Style the lists -->
+The lists work, but they are hard to see: two small links, close together.
 
-A bullet list is not a good way to show things we want people to click.
-Give each part of the view a class: a `stack` for the section, `lists` for the list and `empty` for the message.
+## Show the lists as cards {#cards}
+<!-- Step: Show the lists as cards -->
+
+This is the lists page as in the screenshot above.
+
+These lists are the most important thing on the page, and the things we want people to click.
+A bullet list of small links, packed together and pushed in from the left, doesn't say that.
+
+The bullets and the indent come from the browser's own stylesheet: a `ul` gets `list-style-type: disc` and some padding on the left.
+We can switch those off, and draw a box round each item, so that each list is a card.
+Items in a list will need the same look later, so this is a class we can reuse, `cards`.
 
 **server/views/lists.js**
-```JavaScript{hl_lines="6 11 16"}
-import { html } from "../tools/html.js";
-
-export function listsView(ctx) {
-    const { data: { lists } } = ctx;
-    return html`
-        <section class="stack">
-            <header>
-                <h1>Your lists</h1>
-                <p>Open a list to add items and tick them off.</p>
-            </header>
-            <ul class="lists">
+```JavaScript{hl_lines="1"}
+            <ul class="cards">
                 ${lists.map((list) => html`
                     <li><a href="/lists/${list.id}">${list.title}</a></li>
                 `)}
             </ul>
-            ${lists.length ? "" : html`<p class="empty">You have no lists yet.</p>`}
-        </section>
-    `;
-}
 ```
 
 
-Add the rules to the end of **public/styles.css**.
+Add this to the end of **public/styles.css**.
 
 ```css
-/* A section lays out its children in a column with a gap between them */
-.stack {
-    display: grid;
-    gap: var(--space-m);
-}
-
-.lists {
-    display: grid;
-    gap: var(--space-s);
-    padding: 0;
+/* A reusable list of cards: no bullets, each item in a box */
+.cards {
     list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
 }
 
-.lists a {
-    display: block;
-    padding: var(--space-s) var(--space-m);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-}
-
-.empty {
-    color: var(--muted);
+.cards > li {
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
 }
 ```
 
 
-- `.stack` is a [grid][grid] with a gap, so the children of a section are in a column with space between them. We will use it on each page that we build.
-- `.lists` removes the bullets and padding and puts a gap between the links.
-- `.lists a` makes each link a block, so the whole row can be clicked, with a border and padding like a card.
+- `list-style: none` removes the bullets and `padding: 0` removes the indent.
+- The `ul` is a grid, so its items are in a column with a gap between them.
+- `.cards > li` matches each `li` that is a child of a `.cards` list. Each one gets a thin border, rounded corners and padding inside.
 
-{{<figure src="images/lists-cards.webp" alt="The lists page with two white cards, one for each list, with their titles underlined inside them." caption="Each list is a card.">}}
+**CSS idea:** the browser's default styles, and a reusable class.
 
+{{<figure src="images/step12-home.webp" alt="The lists page after the change. Shopping and Coursework are each in a rounded box that spans the column, with a small gap between them." caption="After: each list is a card.">}}
 
-Check that the whole width of a card is a link.
 
 ## A page for one list {#list-page}
 <!-- Step: Open a list on its own page -->
@@ -855,7 +963,7 @@ import { html } from "../tools/html.js";
 export function listView(ctx) {
     const { data: { list } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <p><a href="/">all lists</a></p>
                 <h1>${list.title}</h1>
@@ -925,7 +1033,7 @@ export function server(request) {
 
 Visit [http://localhost:8000/lists/1][list 1] as **testUser1**.
 
-{{<figure src="images/list-title.webp" alt="The page for the Shopping list. A small all lists link is above the heading Shopping." caption="A list's page has its title and a link back.">}}
+{{<figure src="images/step13-list.webp" alt="The page for the Shopping list. A small all lists link is above the heading Shopping." caption="A list's page has its title and a link back.">}}
 
 
 Check that the links on the lists page work, that [http://localhost:8000/lists/99][list 99] gives **Not found**, and that a signed-out user is sent to sign in.
@@ -1012,7 +1120,7 @@ We answer `404 Not Found`, rather than `403 Forbidden`, so that nobody can find 
 
 Visit [http://localhost:8000/lists/1][list 1] as **testUser2**.
 
-{{<figure src="images/list-other-user.webp" alt="The Not found page, as seen by testUser2 asking for a list that belongs to testUser1." caption="Other people's lists are Not found.">}}
+{{<figure src="images/step14-other.webp" alt="The Not found page, as seen by testUser2 asking for a list that belongs to testUser1." caption="Other people's lists are Not found.">}}
 
 
 Check that **testUser2** gets **Not found** for list 1, can open list 3, and that **testUser1** can still open lists 1 and 2.
@@ -1021,7 +1129,7 @@ Check that **testUser2** gets **Not found** for list 1, can open list 3, and tha
 <!-- Step: Let users create lists -->
 
 Add a form to the lists page where a user can name a new list.
-It posts to `/lists`, and it is a row of a label, a field and a button.
+It posts to `/lists`, and has a label, a field and a button.
 
 **server/views/lists.js**
 ```JavaScript{hl_lines="16-21"}
@@ -1030,18 +1138,18 @@ import { html } from "../tools/html.js";
 export function listsView(ctx) {
     const { data: { lists } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <h1>Your lists</h1>
                 <p>Open a list to add items and tick them off.</p>
             </header>
-            <ul class="lists">
+            <ul class="cards">
                 ${lists.map((list) => html`
                     <li><a href="/lists/${list.id}">${list.title}</a></li>
                 `)}
             </ul>
-            ${lists.length ? "" : html`<p class="empty">You have no lists yet. Create one below.</p>`}
-            <form id="new-list" class="add" method="POST" action="/lists">
+            ${lists.length ? "" : html`<p>You have no lists yet. Create one below.</p>`}
+            <form id="new-list" method="POST" action="/lists">
                 <label for="new-list-title">New list</label>
                 <input id="new-list-title" name="title" autocomplete="off">
                 <button>create list</button>
@@ -1147,40 +1255,70 @@ export function server(request) {
 ```
 
 
-The form is a row. Add this to the end of **public/styles.css**.
-
-```css
-/* A form to add something: the field takes whatever room the label and button leave */
-.add {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-s);
-}
-
-.add input {
-    flex: 1 1 12rem;
-}
-```
-
-
-The field takes whatever room the label and the button leave.
-`flex: 1 1 12rem` lets it grow and shrink from a starting width of `12rem`, and `flex-wrap` moves the button onto its own line when the window is too narrow.
-
 Create a list called **Holiday**.
 
-{{<figure src="images/list-created.webp" alt="The page for the new Holiday list. A pink message bar under the header says List 'Holiday' created." caption="A new list is created, and the flash message says so.">}}
+{{<figure src="images/step15-created.webp" alt="The page for the new Holiday list. The flash message under the header says List 'Holiday' created." caption="A new list is created, and the flash message says so.">}}
 
 
 Check that the new list appears on the lists page.
 
 Now press **create list** with the field left empty, and go back to the lists page.
 
-{{<figure src="images/lists-blank-title.webp" alt="The lists page with a thin white card with no text between the Holiday list and the form." caption="A list with no title is an empty card that can't be clicked.">}}
+{{<figure src="images/step15-blank.webp" alt="The lists page with a thin empty card under the Coursework card." caption="A list with no title is an empty card that can't be clicked.">}}
 
 
-Nothing checks the title.
+Nothing checks the title, but first, look at the form.
 Run `deno task db:reset` to get rid of the unnamed list.
+
+## Give the field room {#row}
+<!-- Step: Let the new list field take the width of the form -->
+
+{{<figure src="images/step15-home.webp" alt="The lists page. Under the cards, the New list label, a short field and the create list button sit close together on one line, with empty space after them." caption="Before: the field is short.">}}
+
+
+The form works, and it is already on one line, because its label, field and button are inline elements.
+But the field is short, so a long title won't fit, and the form doesn't line up with the cards above it.
+
+We want the field to take all the room that the label and the button leave.
+In a flex row, `flex-grow` does that: it shares out the spare space in the row to the children that ask for it.
+A row like this, with one part that grows, is useful in lots of places, so make a reusable class, `row`.
+
+**server/views/lists.js**
+```JavaScript{hl_lines="1"}
+            <form id="new-list" class="row" method="POST" action="/lists">
+                <label for="new-list-title">New list</label>
+                <input id="new-list-title" name="title" autocomplete="off">
+                <button>create list</button>
+            </form>
+```
+
+
+Add this to the end of **public/styles.css**.
+
+```css
+/* A reusable row: children side by side, an input takes the spare room */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.row > input {
+    flex-grow: 1;
+}
+```
+
+
+- `.row` is a flex row whose children are lined up across the middle, with a gap between them. `flex-wrap: wrap` moves the button onto its own line when the window is too narrow.
+- `.row > input` matches an input that is a child of a `.row`. It grows to fill the space.
+
+**CSS idea:** flexible sizing with `flex-grow`.
+
+{{<figure src="images/step16-home.webp" alt="The lists page after the change. The New list field stretches from its label to the create list button, which lines up with the right edge of the cards." caption="After: the field fills the row.">}}
+
+
+Make the window narrow and watch the field shrink, and then the button move onto the next line.
 
 ## Checking the title {#validate-title}
 <!-- Step: Check the title of a new list -->
@@ -1307,24 +1445,24 @@ import { html } from "../tools/html.js";
 export function listsView(ctx) {
     const { data: { lists, errors, values } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <h1>Your lists</h1>
                 <p>Open a list to add items and tick them off.</p>
             </header>
-            <ul class="lists">
+            <ul class="cards">
                 ${lists.map((list) => html`
                     <li><a href="/lists/${list.id}">${list.title}</a></li>
                 `)}
             </ul>
-            ${lists.length ? "" : html`<p class="empty">You have no lists yet. Create one below.</p>`}
-            <form id="new-list" class="add" method="POST" action="/lists">
+            ${lists.length ? "" : html`<p>You have no lists yet. Create one below.</p>`}
+            <form id="new-list" class="row" method="POST" action="/lists">
                 <label for="new-list-title">New list</label>
                 <input id="new-list-title" name="title" autocomplete="off"
                     value="${values?.title ?? ""}"
                     aria-describedby="new-list-error" aria-invalid="${Boolean(errors?.title)}">
                 <button>create list</button>
-                <span id="new-list-error" class="field-error">${errors?.title ?? ""}</span>
+                <span id="new-list-error">${errors?.title ?? ""}</span>
             </form>
         </section>
     `;
@@ -1333,24 +1471,95 @@ export function listsView(ctx) {
 
 
 - `value` puts the text the user typed back into the field.
-- `aria-invalid` marks the field as invalid, and the stylesheet already gives an invalid field a red border.
+- `aria-invalid` marks the field as invalid.
 - `aria-describedby` points to the message, so a screen reader reads the message with the field.
-- The message goes in a `span` with a class, `field-error`, so it can be given a row of its own.
+- The message goes in a `span` at the end of the form.
 
-Add this to the end of **public/styles.css**.
+Press **create list** with the field empty.
 
-```css
-/* The error message goes on a row of its own, under the field and the button */
-.add .field-error {
-    flex-basis: 100%;
+{{<figure src="images/step17-error.webp" alt="The lists page after pressing create list with an empty field. The message Title is a required field is squeezed onto the end of the form row, after the button, in ordinary black text." caption="An empty title is refused, with a message.">}}
+
+
+Check that an empty title shows the message and gives a `400` status in the **Network** tab, that a title of 101 characters is refused and a title of 100 is not, and that **Holiday** can still be created.
+
+The message is there, but it is hard to spot.
+
+## Make the error clear {#errors}
+<!-- Step: Make the error message clear -->
+
+This is the page as in the screenshot above.
+
+An error message should be easy to see, and it should be clear which field it is about.
+This one is in ordinary text, squeezed onto the end of the row, and the field looks just like it did before.
+
+The message is a child of the `.row`, so the flex row puts it beside the button.
+`flex-basis` sets the size a flex child starts from, and a child that starts at the full width of the row has to wrap onto a line of its own.
+The field already says that it is invalid, with `aria-invalid="true"`, and CSS can select an element by an attribute like that.
+
+We want the same red for the message and for the field's border.
+Errors need a colour that is clearly different from our blue and amber, and a dark red, `#9b1c1c`, is 8.2 to 1 against white.
+It is used twice, so it is a custom property, and it joins `--brand` and `--accent` in the rule for `:root`.
+
+**public/styles.css**
+```css{hl_lines="4"}
+:root {
+    --brand: #1e3a8a;
+    --accent: #fbbf24;
+    --danger: #9b1c1c;
 }
 ```
 
 
-{{<figure src="images/lists-title-error.webp" alt="The lists page after pressing create list with an empty field. The field has a red border and a red message, Title is a required field, is under it." caption="An empty title is refused, with a message next to the field.">}}
+Give the message a class, `field-error`.
+
+**server/views/lists.js**
+```JavaScript{hl_lines="7"}
+            <form id="new-list" class="row" method="POST" action="/lists">
+                <label for="new-list-title">New list</label>
+                <input id="new-list-title" name="title" autocomplete="off"
+                    value="${values?.title ?? ""}"
+                    aria-describedby="new-list-error" aria-invalid="${Boolean(errors?.title)}">
+                <button>create list</button>
+                <span id="new-list-error" class="field-error">${errors?.title ?? ""}</span>
+            </form>
+```
 
 
-Check that an empty title shows the message and gives a `400` status in the **Network** tab, that a title of 101 characters is refused and a title of 100 is not, and that **Holiday** can still be created.
+Add this to the end of **public/styles.css**.
+
+**public/styles.css**
+```css
+.field-error {
+    color: var(--danger);
+}
+
+.row > .field-error {
+    flex-basis: 100%;
+}
+
+[aria-invalid="true"] {
+```
+
+
+**public/styles.css**
+```css
+[aria-invalid="true"] {
+    border: 2px solid var(--danger);
+}
+```
+
+
+- `.field-error` makes the message red, and `.row > .field-error` starts it at the full width of the row.
+- `[aria-invalid="true"]` matches any element with that attribute and value, and gives it a red border.
+
+**CSS ideas:** custom properties, extending a set of colours, and attribute selectors.
+
+{{<figure src="images/step18-error.webp" alt="The lists page after the change. The field has a red border, and the red message Title is a required field is on its own line under the field." caption="After: the error is clear.">}}
+
+
+Change the value of `--danger` in the developer tools and watch the message and the border change together.
+
+<!-- Seam: if this exercise is split in two, Lists ends here and Items starts with the next section. -->
 
 ## Items in the database {#items-table}
 <!-- Step: Create the items table and seed some items -->
@@ -1530,6 +1739,7 @@ export function listController(ctx) {
 
 
 The view shows them in a list, or says that the list is empty.
+A list of items should look like the list of lists, and we already have a class for that, so give the `ul` the `cards` class.
 
 **server/views/list.js**
 ```JavaScript{hl_lines="4 11-16"}
@@ -1538,12 +1748,12 @@ import { html } from "../tools/html.js";
 export function listView(ctx) {
     const { data: { list, items } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <p><a href="/">all lists</a></p>
                 <h1>${list.title}</h1>
             </header>
-            <ul>
+            <ul class="cards">
                 ${items.map((item) => html`
                     <li>${item.title}</li>
                 `)}
@@ -1557,61 +1767,13 @@ export function listView(ctx) {
 
 Visit [http://localhost:8000/lists/1][list 1].
 
-{{<figure src="images/items-bullets.webp" alt="The Shopping page with Milk, Bread and Apples in a bullet list." caption="The items of a list.">}}
+{{<figure src="images/step20-list.webp" alt="The Shopping page with Milk, Bread and Apples, each in a rounded card." caption="The items of a list, already looking like cards.">}}
 
+
+This is why we made `cards` a class: the items look right with no new CSS.
 
 Check that each list shows its own items.
 Lists made with the form have no items, and say so.
-
-## Styling the items {#style-items}
-<!-- Step: Style the list of items -->
-
-The items need the same treatment as the lists.
-Give the list the class `items` and the message the class `empty`.
-
-**server/views/list.js**
-```JavaScript{hl_lines="11 16"}
-import { html } from "../tools/html.js";
-
-export function listView(ctx) {
-    const { data: { list, items } } = ctx;
-    return html`
-        <section class="stack">
-            <header>
-                <p><a href="/">all lists</a></p>
-                <h1>${list.title}</h1>
-            </header>
-            <ul class="items">
-                ${items.map((item) => html`
-                    <li>${item.title}</li>
-                `)}
-            </ul>
-            ${items.length ? "" : html`<p class="empty">Nothing in this list yet.</p>`}
-        </section>
-    `;
-}
-```
-
-
-The rule that we wrote for the lists is just what the items need, so share it.
-Change the rule for `.lists` in **public/styles.css**.
-
-**public/styles.css**
-```css{hl_lines="1-2"}
-.lists,
-.items {
-    display: grid;
-    gap: var(--space-s);
-    padding: 0;
-    list-style: none;
-}
-```
-
-
-{{<figure src="images/items-grid.webp" alt="The Shopping page with Milk, Bread and Apples in a column with no bullets." caption="The items have no bullets.">}}
-
-
-Check that the items have no bullets and that the **Nothing in this list yet** message has the same grey colour as the one on the lists page.
 
 ## Adding items {#add-items}
 <!-- Step: Let users add items to a list -->
@@ -1630,7 +1792,7 @@ import { html } from "../../tools/html.js";
 // A one-field form for a new list or a new item, with room for the server's error message
 export function titleForm({ id, action, label, button, errors, values }) {
     return html`
-        <form id="${id}" class="add" method="POST" action="${action}">
+        <form id="${id}" class="row" method="POST" action="${action}">
             <label for="${id}-title">${label}</label>
             <input id="${id}-title" name="title" autocomplete="off"
                 value="${values?.title ?? ""}"
@@ -1643,6 +1805,8 @@ export function titleForm({ id, action, label, button, errors, values }) {
 ```
 
 
+The partial keeps the `row` and `field-error` classes, so every form made with it gets the same CSS.
+
 Use it in the lists page, where the form was, and the lists page should look and work exactly as before.
 
 **server/views/lists.js**
@@ -1653,17 +1817,17 @@ import { titleForm } from "./partials/titleForm.js";
 export function listsView(ctx) {
     const { data: { lists, errors, values } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <h1>Your lists</h1>
                 <p>Open a list to add items and tick them off.</p>
             </header>
-            <ul class="lists">
+            <ul class="cards">
                 ${lists.map((list) => html`
                     <li><a href="/lists/${list.id}">${list.title}</a></li>
                 `)}
             </ul>
-            ${lists.length ? "" : html`<p class="empty">You have no lists yet. Create one below.</p>`}
+            ${lists.length ? "" : html`<p>You have no lists yet. Create one below.</p>`}
             ${titleForm({
                 id: "new-list",
                 action: "/lists",
@@ -1688,7 +1852,7 @@ import { titleForm } from "./partials/titleForm.js";
 export function listView(ctx) {
     const { data: { list, items, errors, values } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <p><a href="/">all lists</a></p>
                 <h1>${list.title}</h1>
@@ -1701,12 +1865,12 @@ export function listView(ctx) {
                 errors,
                 values,
             })}
-            <ul class="items">
+            <ul class="cards">
                 ${items.map((item) => html`
                     <li>${item.title}</li>
                 `)}
             </ul>
-            ${items.length ? "" : html`<p class="empty">Nothing in this list yet. Add an item above.</p>`}
+            ${items.length ? "" : html`<p>Nothing in this list yet. Add an item above.</p>`}
         </section>
     `;
 }
@@ -1805,7 +1969,7 @@ export function server(request) {
 ```
 
 
-{{<figure src="images/item-added.webp" alt="The Shopping page after adding Eggs. A pink message bar says Added 'Eggs', and a new item form is above the list of items." caption="A new item is added, and the flash message says so.">}}
+{{<figure src="images/step21-added.webp" alt="The Shopping page after adding Eggs. The flash message says Added 'Eggs', and a new item form is above the cards." caption="A new item is added, and the flash message says so.">}}
 
 
 Check that you can add an item, that an empty title shows the message, and that an item called `<b>bold</b>` is shown as typed.
@@ -1960,7 +2124,7 @@ import { titleForm } from "./partials/titleForm.js";
 export function listView(ctx) {
     const { data: { list, items, errors, values } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <p><a href="/">all lists</a></p>
                 <h1>${list.title}</h1>
@@ -1973,7 +2137,7 @@ export function listView(ctx) {
                 errors,
                 values,
             })}
-            <ul class="items">
+            <ul class="cards">
                 ${items.map((item) => html`
                     <li>
                         <label>
@@ -1983,7 +2147,7 @@ export function listView(ctx) {
                     </li>
                 `)}
             </ul>
-            ${items.length ? "" : html`<p class="empty">Nothing in this list yet. Add an item above.</p>`}
+            ${items.length ? "" : html`<p>Nothing in this list yet. Add an item above.</p>`}
         </section>
     `;
 }
@@ -1996,7 +2160,7 @@ Rebuild the database.
 deno task db:reset
 ```
 
-{{<figure src="images/items-done-disabled.webp" alt="The Shopping page with Milk, Bread and Apples, each with a small checkbox. Only Bread's checkbox is ticked, and all three are greyed out." caption="The checkboxes show which items are done.">}}
+{{<figure src="images/step22-list.webp" alt="The Shopping page with Milk, Bread and Apples, each with a small checkbox in its card. Only Bread's checkbox is ticked, and all three are greyed out." caption="The checkboxes show which items are done.">}}
 
 
 Check that **Bread** is ticked in **Shopping**, that **Call home** is ticked in **Weekend**, and that you can't change a checkbox.
@@ -2117,7 +2281,7 @@ import { titleForm } from "./partials/titleForm.js";
 export function listView(ctx) {
     const { data: { list, items, errors, values } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <p><a href="/">all lists</a></p>
                 <h1>${list.title}</h1>
@@ -2130,7 +2294,7 @@ export function listView(ctx) {
                 errors,
                 values,
             })}
-            <ul class="items">
+            <ul class="cards">
                 ${items.map((item) => html`
                     <li>
                         <form method="POST" action="/lists/${list.id}/items/${item.id}/done">
@@ -2143,7 +2307,7 @@ export function listView(ctx) {
                     </li>
                 `)}
             </ul>
-            ${items.length ? "" : html`<p class="empty">Nothing in this list yet. Add an item above.</p>`}
+            ${items.length ? "" : html`<p>Nothing in this list yet. Add an item above.</p>`}
         </section>
     `;
 }
@@ -2232,113 +2396,12 @@ export function server(request) {
 ```
 
 
-{{<figure src="images/items-save-buttons.webp" alt="The Shopping page. Each item has a checkbox, its title and a save button after it, on one line." caption="Every item has a save button.">}}
+{{<figure src="images/step23-list.webp" alt="The Shopping page. Each item card has a checkbox, its title and a save button after it, on one line." caption="Every item has a save button.">}}
 
 
 Check that you can tick **Milk**, press **save** and see that it is done, and that you can untick it again.
 Tick a checkbox and leave the page without saving. What happens when you come back?
 Check that **testUser2** gets **Not found** for [http://localhost:8000/lists/1][list 1].
-
-## Styling each item {#style-item}
-<!-- Step: Style each item as a card -->
-
-The items need to look like items.
-Give each item a class, `item`, and the server adds `done` when the item is done.
-Wrap the title in a `span`, so that we can style it, and give the form a class, `toggle`.
-
-**server/views/list.js**
-```JavaScript{hl_lines="22-23 26"}
-import { html } from "../tools/html.js";
-import { titleForm } from "./partials/titleForm.js";
-
-export function listView(ctx) {
-    const { data: { list, items, errors, values } } = ctx;
-    return html`
-        <section class="stack">
-            <header>
-                <p><a href="/">all lists</a></p>
-                <h1>${list.title}</h1>
-            </header>
-            ${titleForm({
-                id: "new-item",
-                action: `/lists/${list.id}/items`,
-                label: "New item",
-                button: "add",
-                errors,
-                values,
-            })}
-            <ul class="items">
-                ${items.map((item) => html`
-                    <li class="${item.done ? "item done" : "item"}">
-                        <form class="toggle" method="POST" action="/lists/${list.id}/items/${item.id}/done">
-                            <label>
-                                <input type="checkbox" name="done" ${item.done ? "checked" : ""}>
-                                <span class="title">${item.title}</span>
-                            </label>
-                            <button>save</button>
-                        </form>
-                    </li>
-                `)}
-            </ul>
-            ${items.length ? "" : html`<p class="empty">Nothing in this list yet. Add an item above.</p>`}
-        </section>
-    `;
-}
-```
-
-
-Add the rules to the end of **public/styles.css**.
-
-```css
-input[type="checkbox"] {
-    accent-color: var(--highlight);
-}
-
-.item {
-    padding: var(--space-s) var(--space-m);
-    border: 1px solid var(--border);
-    border-inline-start: 4px solid var(--highlight);
-    border-radius: var(--radius);
-    background: var(--surface);
-    overflow-wrap: anywhere;
-}
-
-/* The checkbox and title fill the row, which pushes the button to the end */
-.toggle {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-s);
-}
-
-.toggle label {
-    flex-grow: 1;
-}
-
-/* A done item is greyed out and crossed out */
-.item.done {
-    border-inline-start-color: var(--muted);
-}
-
-.item.done .title {
-    color: var(--muted);
-    text-decoration: line-through;
-}
-```
-
-
-- `accent-color` colours the checkbox with our highlight colour.
-- `.item` is a card with a bar down its left edge. `overflow-wrap: anywhere` lets a very long word break instead of making the card too wide.
-- `.toggle` is a row. The `label` grows to fill it, which pushes the button to the end.
-- A done item gets a grey bar and a grey title with a line through it.
-
-Tick **Milk** and press **save**.
-
-{{<figure src="images/items-cards.webp" alt="The Shopping page with a message bar saying 'Milk' is done. Milk and Bread are cards with grey left edges and crossed-out titles, and Apples has an orange left edge. Each card has a save button at its right." caption="Each item is a card, and done items are crossed out.">}}
-
-
-Check that **Milk** is crossed out only after you press save.
-The server decides how an item looks, so the page has to be loaded again before the card changes.
 
 ## Deleting items {#delete-items}
 <!-- Step: Let users delete items -->
@@ -2448,7 +2511,7 @@ import { titleForm } from "./partials/titleForm.js";
 export function listView(ctx) {
     const { data: { list, items, errors, values } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <p><a href="/">all lists</a></p>
                 <h1>${list.title}</h1>
@@ -2461,13 +2524,13 @@ export function listView(ctx) {
                 errors,
                 values,
             })}
-            <ul class="items">
+            <ul class="cards">
                 ${items.map((item) => html`
-                    <li class="${item.done ? "item done" : "item"}">
-                        <form class="toggle" method="POST" action="/lists/${list.id}/items/${item.id}/done">
+                    <li>
+                        <form method="POST" action="/lists/${list.id}/items/${item.id}/done">
                             <label>
                                 <input type="checkbox" name="done" ${item.done ? "checked" : ""}>
-                                <span class="title">${item.title}</span>
+                                ${item.title}
                             </label>
                             <button>save</button>
                         </form>
@@ -2475,7 +2538,7 @@ export function listView(ctx) {
                     </li>
                 `)}
             </ul>
-            ${items.length ? "" : html`<p class="empty">Nothing in this list yet. Add an item above.</p>`}
+            ${items.length ? "" : html`<p>Nothing in this list yet. Add an item above.</p>`}
         </section>
     `;
 }
@@ -2576,41 +2639,64 @@ export function server(request) {
 ```
 
 
-The card is now a row with the form and a button, so change the rules for `.item` and `.toggle` in **public/styles.css**.
-
-**public/styles.css**
-```css{hl_lines="2-4"}
-.item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-s);
-    padding: var(--space-s) var(--space-m);
-    border: 1px solid var(--border);
-    border-inline-start: 4px solid var(--highlight);
-    border-radius: var(--radius);
-    background: var(--surface);
-    overflow-wrap: anywhere;
-}
-```
-
-
-**public/styles.css**
-```css{hl_lines="2"}
-.toggle {
-    flex-grow: 1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-s);
-}
-```
-
-
-{{<figure src="images/items-delete-buttons.webp" alt="The Shopping page with three item cards. Each has a save button and a delete button together at its right edge." caption="Each item has a delete button.">}}
+{{<figure src="images/step24-list.webp" alt="The Shopping page. In each item card, the delete button is on a line of its own under the checkbox, the title and the save button." caption="Each item has a delete button.">}}
 
 
 Check that you can delete an item, and that the flash message names it.
 Check that the other buttons still work.
+
+The delete buttons work, but every card is now twice as tall as it needs to be.
+
+## One line for each item {#item-row}
+<!-- Step: Put each item's controls on one line -->
+
+This is the page as in the screenshot above.
+
+Each item should be one line: the checkbox and the title, the save button, and the delete button at the far end where it is hard to press by mistake.
+Instead the delete button sits under the rest, which makes the list long and hard to scan.
+
+Each item holds two forms, and a form is a block, so the second starts a new line.
+We already have a class that puts things in a row: `row`.
+Give it to each item.
+
+**server/views/list.js**
+```JavaScript{hl_lines="3"}
+            <ul class="cards">
+                ${items.map((item) => html`
+                    <li class="row">
+                        <form method="POST" action="/lists/${list.id}/items/${item.id}/done">
+                            <label>
+                                <input type="checkbox" name="done" ${item.done ? "checked" : ""}>
+                                ${item.title}
+                            </label>
+                            <button>save</button>
+                        </form>
+                        ${postButton(`/lists/${list.id}/items/${item.id}/delete`, "delete")}
+                    </li>
+                `)}
+            </ul>
+```
+
+
+That puts the two forms side by side.
+To push the delete button to the end, the first form should take the spare room.
+Add this to the end of **public/styles.css**.
+
+```css
+/* In a row, a form that comes first takes the spare room */
+.row > form:first-child {
+    flex-grow: 1;
+}
+```
+
+
+`.row > form:first-child` matches a form that is the first child of a `.row`.
+It grows, like the input in the new list form.
+
+**CSS idea:** combining selectors: the child combinator and `:first-child`.
+
+{{<figure src="images/step25-list.webp" alt="The Shopping page after the change. Each card is one line, with the checkbox, title and save button on the left and the delete button at the right." caption="After: each item is one line.">}}
+
 
 ## Deleting a list {#delete-list}
 <!-- Step: Let users delete a list -->
@@ -2688,10 +2774,10 @@ export function deleteListController(ctx) {
 ```
 
 
-Put a button at the bottom of the list page, in a `div` with a class, `danger`.
+Put a button at the bottom of the list page, with `postButton` again.
 
 **server/views/list.js**
-```JavaScript{hl_lines="36-38"}
+```JavaScript{hl_lines="36"}
 import { html } from "../tools/html.js";
 import { postButton } from "./partials/postButton.js";
 import { titleForm } from "./partials/titleForm.js";
@@ -2699,7 +2785,7 @@ import { titleForm } from "./partials/titleForm.js";
 export function listView(ctx) {
     const { data: { list, items, errors, values } } = ctx;
     return html`
-        <section class="stack">
+        <section>
             <header>
                 <p><a href="/">all lists</a></p>
                 <h1>${list.title}</h1>
@@ -2712,13 +2798,13 @@ export function listView(ctx) {
                 errors,
                 values,
             })}
-            <ul class="items">
+            <ul class="cards">
                 ${items.map((item) => html`
-                    <li class="${item.done ? "item done" : "item"}">
-                        <form class="toggle" method="POST" action="/lists/${list.id}/items/${item.id}/done">
+                    <li class="row">
+                        <form method="POST" action="/lists/${list.id}/items/${item.id}/done">
                             <label>
                                 <input type="checkbox" name="done" ${item.done ? "checked" : ""}>
-                                <span class="title">${item.title}</span>
+                                ${item.title}
                             </label>
                             <button>save</button>
                         </form>
@@ -2726,10 +2812,8 @@ export function listView(ctx) {
                     </li>
                 `)}
             </ul>
-            ${items.length ? "" : html`<p class="empty">Nothing in this list yet. Add an item above.</p>`}
-            <div class="danger">
-                ${postButton(`/lists/${list.id}/delete`, "delete this list")}
-            </div>
+            ${items.length ? "" : html`<p>Nothing in this list yet. Add an item above.</p>`}
+            ${postButton(`/lists/${list.id}/delete`, "delete this list")}
         </section>
     `;
 }
@@ -2842,60 +2926,95 @@ export function server(request) {
 ```
 
 
-The button should look dangerous. Add this to the end of **public/styles.css**.
-
-```css
-.danger button {
-    border-color: var(--danger);
-    color: var(--danger);
-}
-```
-
-
-{{<figure src="images/list-delete-button.webp" alt="The Shopping page with a red outlined delete this list button below the item cards." caption="Deleting a list is a red button.">}}
+{{<figure src="images/step26-list.webp" alt="The Shopping page with a plain grey delete this list button below the item cards." caption="Each list has a delete button.">}}
 
 
 Check that a list can be deleted, and that its address is **Not found** afterwards.
 Check that **testUser2** can't delete **testUser1**'s lists.
 You can try it with the developer tools: change the `action` of the **delete this list** form to a list that isn't yours, and press the button.
 
+## Make the danger clear {#danger}
+<!-- Step: Make the delete this list button look dangerous -->
+
+This is the page as in the screenshot above.
+
+The **delete this list** button throws away a whole list and all its items, and it can't be undone.
+It looks exactly like the harmless **save** buttons, so nothing warns you before you press it.
+
+A red button is the usual warning.
+We already have a red, `--danger`, so this is its third use, and the custom property means the button will always match the error messages.
+Wrap the button in a `div` with the class `danger`, so the stylesheet can find it.
+
+**server/views/list.js**
+```JavaScript{hl_lines="3-5"}
+            </ul>
+            ${items.length ? "" : html`<p>Nothing in this list yet. Add an item above.</p>`}
+            <div class="danger">
+                ${postButton(`/lists/${list.id}/delete`, "delete this list")}
+            </div>
+        </section>
+```
+
+
+Add this to the end of **public/styles.css**.
+
+```css
+/* A button that destroys something looks dangerous */
+.danger button {
+    color: white;
+    background: var(--danger);
+    border: none;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.75rem;
+}
+```
+
+
+`.danger button` matches any button inside an element with the class `danger`.
+It gets white text on our red, with no border and slightly rounded corners.
+
+**CSS ideas:** custom properties, used again, and the descendant combinator.
+
+{{<figure src="images/step27-list.webp" alt="The Shopping page after the change. The delete this list button is white text on a dark red background." caption="After: deleting a list is clearly dangerous.">}}
+
+
 ## Conclusion
 
 We have a working app, with no JavaScript in the browser.
 Every action is a form that posts, a redirect and a new page.
-You have used all of this before, and we have added a stylesheet as we went.
 
-It is worth looking at the stylesheet again.
-It has names for its colours and sizes, rules for the elements on every page, and a rule or two for each part of the app that we built.
-Every page loads the same file.
+We added the CSS as we went, one problem at a time.
+The layout came first, because a page with no layout is hard to look at, and then we fixed each smaller problem when we were working on the part of the page that it belonged to.
+Look at **public/styles.css** again: each rule is there because something on a page needed it.
+Some of them, `stack`, `cards` and `row`, are classes that we used in more than one place.
+
+There is plenty left to fix.
+The buttons are the browser's default buttons, and a done item looks the same as one that isn't done.
+We will come back to these as we work on those parts of the app.
 
 Try using the app for a minute.
 Tick an item, press **save**, and notice what happens to the whole page for one small change.
 
 ## Challenge: Make it yours
 
-Your app works, but you still haven't made any design decisions.
-Spend some time on the CSS.
-You can change anything in **public/styles.css**, and you may add to the classes in the views if you need to.
+Your app works, but you have made very few design decisions.
+You can change anything in **public/styles.css**, and you may add classes in the views if you need to.
+Use the same method as the exercise: look at a page, say what is wrong with it, then fix one problem at a time.
 
 Start with changes that need only a few lines.
 
-- Change `--highlight` to a colour that you like. What else changes?
-- Change the font, the spacing or the radius of the corners by changing a custom property.
-- Make the list cards respond to the mouse and to the keyboard.
-- Style the flash message, the footer or the header differently.
-- Make the delete buttons for items look different from the save buttons.
-- Check that the app works on a narrow screen, and fix what doesn't.
+- Change `--brand` and `--accent` to colours that you like. What else changes? Check that white text on `--brand`, and `--accent` text on `--brand`, are still readable: a contrast checker will tell you the ratio, and you want at least 4.5 to 1.
+- Give the footer a background, using the brand colour.
+- Make the current page's link in the header look different. The server already marks it with `aria-current="page"`.
+- Make the cards on the lists page respond to the mouse and to the keyboard.
+- Give the fields and buttons some padding and a border of your own.
 
 Then try something harder.
 
-- Animate the flash message when a page loads.
-- Make a new item stand out in some way, so that you can see which one you just added.
+- Make a done item look different from one that isn't done.
+- Make the whole of each list card clickable, not just the title.
 - Give the app a dark theme.
-- Choose a design for the done items that is different from a line through the title. Is it still readable?
-- Reorganise **public/styles.css** so that its rules have a sensible order, and add comments that will help you in a month's time.
-
-If you add motion, think about people who have asked their system to reduce it.
+- Check that the app works on a narrow screen, and fix what doesn't.
 
 > If you make changes, keep them on a separate git branch, so that your code is the same as the starting point of the next exercise.
 
@@ -2905,5 +3024,3 @@ If you add motion, think about people who have asked their system to reduce it.
 [deno starter]: https://github.com/CTEC3705/deno-starter
 [list 1]: http://localhost:8000/lists/1
 [list 99]: http://localhost:8000/lists/99
-[custom properties]: https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties
-[grid]: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
