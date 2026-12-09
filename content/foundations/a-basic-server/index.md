@@ -10,7 +10,7 @@ This will be a reminder of how the web operates and how we structure a web serve
 
 <!--more-->
 
-We will start with a template containing our core framework.
+You can clone the core framework.
 So there will be no need to build a router or core tools such as data validation, flash messages and authentication/authorisation.
 
 The task is to build a simple *todo* application where users can create *lists* of *items* and mark items as *done*.
