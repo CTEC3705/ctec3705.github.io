@@ -5,16 +5,29 @@ weight: 2
 author: Dr Graeme Stuart
 ---
 
-This exercise carries on from [A basic server][basic server], where we built pages for a user's lists.
-Start from your own code as you left it at the end of that exercise.
+In this exercise, each list gets *items*.
+Users can add items to a list, tick them off as done with a checkbox, and delete items or a whole list.
 
 <!--more-->
 
-Now we will give each list *items*, and let users add items, mark them as done and delete them.
+This exercise carries on from [A basic server][basic server], where we built pages for a user's lists.
+Start from your own code as you left it at the end of that exercise.
+
 We will add CSS the same way as before: when something on the page gets in the way, we fix that one problem.
 
 {{<figure src="images/step18-list.webp" alt="The Shopping page at the end of the previous exercise. It has an all lists link and the heading Shopping, and nothing else: no items yet." caption="The list page at the start of this exercise.">}}
 
+
+## Learning objectives
+
+By the end of this exercise you should be able to:
+
+- Model items that belong to a list, with foreign keys and seed data
+- Show the items in a list, and let users add items with a form
+- Pull a repeated piece of markup into a partial when it is used a second time
+- Store whether an item is done, and let users change it with a checkbox and a save button
+- Let users delete items and lists, reusing the `postButton` partial
+- Finish a feature with a short CSS step that fixes one problem with its layout or colour
 
 ## Items in the database {#items-table}
 <!-- Step: Create the items table and seed some items -->
@@ -1435,7 +1448,8 @@ It gets white text on our red, with no border and slightly rounded corners.
 
 ## Conclusion
 
-We have a working app, with no JavaScript in the browser.
+We now have a working todo app, with no JavaScript in the browser.
+Users have their own lists, and each list has items that can be added, ticked off and deleted.
 Every action is a form that posts, a redirect and a new page.
 
 We added the CSS as we went, one problem at a time.

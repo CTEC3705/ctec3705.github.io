@@ -1,0 +1,32 @@
+<aside class="exercise-advice" aria-labelledby="exercise-advice-title">
+    <h3 id="exercise-advice-title">Before you start</h3>
+    <h4>Commit as you go</h4>
+    <ul>
+        <li>Commit your work after each step that works, with a clear message that says what changed.</li>
+        <li>Before you commit, run <code>git status</code> and <code>git diff</code> to check what you are about to commit.</li>
+        <li>Keep the app running while you work, and don't commit work that is broken.</li>
+    </ul>
+    <h4>Try things out</h4>
+    <p>
+        Experiment: change things in the developer tools or in the code, and see what happens.
+        If something breaks, git can get you back.
+        Use <code>git restore</code> to undo changes to a file, or <code>git switch</code> to go back to a branch that works.
+        For a bigger experiment, make a branch first, so your working code is safe.
+    </p>
+</aside>
+<style>
+    .exercise-advice {
+        margin: 1.5rem 0;
+        padding: 0.5rem 1.25rem 0.25rem;
+        border: 1px solid var(--clr-primary-button);
+        border-left: 5px solid var(--clr-primary-button);
+        border-radius: 0.5rem;
+    }
+    .exercise-advice h3,
+    .exercise-advice h4 {
+        margin: 0.5rem 0;
+    }
+    .exercise-advice ul {
+        margin-top: 0;
+    }
+</style>

@@ -7,6 +7,7 @@ author: Dr Graeme Stuart
 
 We will start with a server-rendered web app.
 This will be a reminder of how the web operates and how we structure a web server.
+In this exercise, users get their own *lists*: they can see their lists, open one, create a new one, and are told when a title is missing.
 
 <!--more-->
 
@@ -19,11 +20,10 @@ The task is to build a simple *todo* application where users can create *lists* 
 
 By the end of this exercise you should be able to:
 
-- Model lists that belong to a user, and items that belong to a list, with foreign keys and seed data
-- Build pages and forms for them with plain HTML, using `POST`, `303` redirects and flash messages
+- Model lists that belong to a user, with foreign keys and seed data
+- Build pages and forms for lists with plain HTML, using `POST`, `303` redirects and flash messages
 - Answer `404 Not Found` for other people's lists, with a guard that checks the thing a route is about
 - Validate a form with a schema, and show the problem next to the field that caused it
-- Pull a repeated piece of markup into a partial when it is used a second time
 - Fix layout and styling problems one at a time with small CSS changes, and say which CSS idea each change uses
 
 ## Getting started {#getting-started}
@@ -1559,9 +1559,20 @@ Add this to the end of **public/styles.css**.
 
 Change the value of `--danger` in the developer tools and watch the message and the border change together.
 
-## Next: list items
+## Conclusion
 
-So far, users can see their lists, open a list, create a list and be told when a title is wrong.
+In this exercise we built a server-rendered app in which each user has their own lists.
+It follows the MVC pattern that you know from CTEC2712: the models read and write the database, the views make the HTML, and the controllers decide what happens for each request.
+
+- Users can see their lists, open a list on its own page and create a new list.
+- Each change is a form that uses `POST`. The server saves the change, sets a flash message and sends a `303` redirect, so the browser loads a new page.
+- Only the owner of a list can open it. Anyone else gets `404 Not Found`.
+- A schema checks the title of a new list, and the form shows the problem next to the field.
+
+We added the CSS one problem at a time.
+The layout of the page came first, then a main colour, and then smaller problems as we came to the parts of the page they belonged to.
+When a colour was used in more than one place, we gave it a name as a custom property, so that it is easy to change.
+
 In the next exercise, [List items][list items], we will add items to the lists, and let users mark them as done and delete them.
 
 [home]: http://localhost:8000
