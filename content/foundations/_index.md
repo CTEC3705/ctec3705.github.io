@@ -1,5 +1,6 @@
 ---
 title: Foundations
+slug: foundations
 type: unit
 weight: 1
 ---
