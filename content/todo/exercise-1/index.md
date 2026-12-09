@@ -1,17 +1,19 @@
 ---
 type: exercise
-title: Lists and items
+title: A basic server
 weight: 1
 author: Dr Graeme Stuart
 ---
 
-Over the coming weeks we will build a lists-and-items app.
-We start with a server-rendered app, where every change reloads the whole page, and work towards a list page that updates without reloading, using asynchronous requests.
+We will start with a server-rendered web app.
+This will be a reminder of how the web operates and how we structure a web server.
 
 <!--more-->
 
-This first exercise is a revision of the Deno MVC stack from CTEC2712.
-We will give each user their own lists, give each list items that can be ticked off, and do it with plain HTML forms and a little CSS.
+We will start with a template containing our core framework.
+So there will be no need to build a router or core tools such as data validation, flash messages and authentication/authorisation.
+
+The task is to build a simple *todo* application where users can create *lists* of *items* and mark items as *done*.
 
 ## Learning objectives
 
