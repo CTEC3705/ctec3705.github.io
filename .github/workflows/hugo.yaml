@@ -105,6 +105,8 @@ jobs:
           source-dir: public
           preview-branch: gh-pages
           umbrella-dir: pr-preview
+          # The comment link would otherwise assume a project site at /<repo>/.
+          pages-base-url: https://ctec3705.github.io/
           action: deploy
 
   remove-preview:
@@ -119,4 +121,6 @@ jobs:
         with:
           preview-branch: gh-pages
           umbrella-dir: pr-preview
+          # The comment link would otherwise assume a project site at /<repo>/.
+          pages-base-url: https://ctec3705.github.io/
           action: remove
