@@ -95,7 +95,7 @@ This is the difference between the two folders:
 
 Download the icon, and save it as `public/icon.svg`. It is an [SVG][svg] image of four squares.
 
-<p><a href="/downloads/icon.svg" download="icon.svg">Download icon.svg</a></p>
+<p><a href="../../downloads/icon.svg" download="icon.svg">Download icon.svg</a></p>
 
 **public/icon.svg**
 ```xml
