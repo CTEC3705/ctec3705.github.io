@@ -1,0 +1,343 @@
+<!doctype html><html lang=en-gb><head><meta charset=UTF-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><title>CTEC3705: Advanced Web Development</title><link rel="shortcut icon" href=https://ctec3705.github.io/pr-preview/pr-3/images/module-logo.svg type=image/x-icon><link rel=stylesheet href=https://ctec3705.github.io/pr-preview/pr-3/css/onedark.css><link rel=stylesheet href=https://ctec3705.github.io/pr-preview/pr-3/css/style.css><script src=https://ctec3705.github.io/pr-preview/pr-3/js/exercise.js type=module></script><script src=https://ctec3705.github.io/pr-preview/pr-3/js/menu.js type=module></script></head><body><header class=main-header aria-labelledby=main-title><a href=https://ctec3705.github.io/pr-preview/pr-3/ aria-label=home><img class=logo src=https://ctec3705.github.io/pr-preview/pr-3/images/module-logo.svg alt="the module logo"></a><h1 id=main-title><span class="with-colon module-code">CTEC3705</span>
+<span class=module-name>Advanced Web Development</span></h1><nav aria-label="main menu"><label for=toggler aria-label="menu toggler"></label><input id=toggler type=checkbox aria-label="menu toggler">
+<a href=/pr-preview/pr-3/week-1-server-first-task-board/>Week 1: Server-First Task Board</a><h2>exercises</h2><a href=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/>Files and Layout</a></nav></header><nav aria-label=breadcrumbs class=breadcrumbs><a href=https://ctec3705.github.io/pr-preview/pr-3/>advanced web development</a>
+<a href=https://ctec3705.github.io/pr-preview/pr-3/week-1-server-first-task-board/>week 1: server-first task board</a></nav><main><img class=logo src=https://ctec3705.github.io/pr-preview/pr-3/images/module-logo.svg alt="the module logo"><header class=exercise><h2 class=special>Files and layout</h2><nav class=pagination></nav></header><section><nav id=TableOfContents><ul><li><a href=#learning-objectives>Learning objectives</a></li><li><a href=#getting-started>Getting started</a></li><li><a href=#site-icon>Add a site icon to the browser tab</a><ul><li><a href=#where-the-icon-goes>Where the icon goes</a></li><li><a href=#link-the-icon>Link the icon</a></li></ul></li><li><a href=#layout>Lay out the page: header, main and footer</a></li><li><a href=#colour-scheme>Add a colour scheme with custom properties and light-dark()</a><ul><li><a href=#light-and-dark>Light and dark</a></li></ul></li><li><a href=#focus-ring>Add a themed keyboard focus ring</a></li><li><a href=#conclusion>Conclusion</a></li></ul></nav><blockquote><p>You should create a file <code>layouts/partials/exercise/intro.html</code> to insert some generic content at the top of <em>every</em> exercise.</p></blockquote></section><section><p>In this exercise we give the starter its own look: a site icon, a page layout, a colour scheme that follows the user&rsquo;s light or dark setting, and a focus ring to match.
+There is no board yet. We are getting the frame of every page right first, so that the forms, flash messages and board in the next exercises have somewhere to go.</p><h2 id=learning-objectives>Learning objectives</h2><p>By the end of this exercise you should be able to:</p><ul><li>Tell which files belong in <code>public/</code> and which belong in <code>server/</code>, and explain how a file in <code>public/</code> reaches the browser</li><li>Use the <strong>Network</strong> panel in the developer tools to see which files a page asks for, and whether each request succeeded</li><li>Lay out a page with flexbox, so that the header and footer are rows and the footer stays at the bottom of the window</li><li>Name colours and sizes once as custom properties, and use them everywhere else</li><li>Give a page a light and a dark colour scheme with <code>color-scheme</code> and <code>light-dark()</code>, with plain fallback colours for older browsers</li><li>Style keyboard focus with <code>:focus-visible</code>, and say how it differs from <code>:focus</code></li></ul><h2 id=getting-started>Getting started</h2><p>Start from the starter code for this exercise, and run it as the README describes:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>deno task db:reset
+</span></span><span class=line><span class=cl>deno task dev
+</span></span></code></pre></div><p>Then open <a href=http://localhost:8000 target=_blank>http://localhost:8000</a>.</p><p>Sign in as <strong>testUser1</strong> with the password <strong>testUser1!</strong>. There is also <strong>testUser2</strong> / <strong>testUser2!</strong>.</p><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/starter-home.webp alt="The starter home page in the browser window, signed out. The tab shows the browser's default globe icon. The Home and sign in links are stacked at the top left, and the Home heading, a sentence and the copyright line follow underneath. Everything is in the browser's default serif font."><figcaption><p>The starter, before this exercise: no site icon, and no stylesheet.</p></figcaption></figure><p>The project is laid out like this. There is no <code>public/</code> folder yet.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-plaintext data-lang=plaintext><span class=line><span class=cl>.
+</span></span><span class=line><span class=cl>├── db/
+</span></span><span class=line><span class=cl>│   └── seed.json
+</span></span><span class=line><span class=cl>├── server/
+</span></span><span class=line><span class=cl>│   ├── controllers/
+</span></span><span class=line><span class=cl>│   ├── middleware/
+</span></span><span class=line><span class=cl>│   ├── models/
+</span></span><span class=line><span class=cl>│   ├── schema/
+</span></span><span class=line><span class=cl>│   ├── tools/
+</span></span><span class=line><span class=cl>│   ├── views/
+</span></span><span class=line><span class=cl>│   └── main.js
+</span></span><span class=line><span class=cl>├── tasks/
+</span></span><span class=line><span class=cl>├── deno.json
+</span></span><span class=line><span class=cl>└── README.md
+</span></span></code></pre></div><p>Commit your work after every step that works.</p><h2 id=site-icon>Add a site icon to the browser tab</h2><p>Open the home page, then open the developer tools and look at the <strong>Network</strong> panel. Reload the page.</p><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/starter-network.webp alt="The Firefox developer tools Network panel for the starter home page. It lists two requests: a GET for /, with status 200, and a GET for favicon.ico, with status 404 in purple."><figcaption><p>The Network panel shows a second request, for favicon.ico, which the server answers with 404 Not Found.</p></figcaption></figure><p>The page itself loaded fine, with <a href=https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/200 target=_blank><code>200 OK</code></a>, but there is a second request for <code>/favicon.ico</code> that failed with <a href=https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404 target=_blank><code>404 Not Found</code></a>.
+Browsers ask every site for <a href=https://developer.mozilla.org/en-US/docs/Glossary/Favicon target=_blank><code>/favicon.ico</code></a> unless the page tells them where its icon is.
+A <a href=https://developer.mozilla.org/en-US/docs/Glossary/Favicon target=_blank>site icon</a>, or favicon, is the small picture in the browser tab. Ours shows the browser&rsquo;s default globe.</p><p>The fix has two parts: an icon file, and a <a href=https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link target=_blank><code>&lt;link></code></a> in the page that points to it.</p><h3 id=where-the-icon-goes>Where the icon goes</h3><p>The starter already has a route for files that the browser asks for directly:</p><p><strong>server/controllers/static.js</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-JavaScript data-lang=JavaScript><span class=line><span class=cl><span class=kr>export</span> <span class=kd>function</span> <span class=nx>staticController</span><span class=p>(</span><span class=nx>ctx</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kr>const</span> <span class=p>{</span> <span class=nx>request</span> <span class=p>}</span> <span class=o>=</span> <span class=nx>ctx</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=nx>serveDir</span><span class=p>(</span><span class=nx>request</span><span class=p>,</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nx>fsRoot</span><span class=o>:</span> <span class=s2>&#34;public&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=nx>urlRoot</span><span class=o>:</span> <span class=s2>&#34;assets&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=p>});</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p><code>serveDir</code> sends files from the <code>public/</code> folder when the browser asks for them under <code>/assets/</code>.
+So <code>public/icon.svg</code> is served at <code>/assets/icon.svg</code>.</p><p>This is the difference between the two folders:</p><ul><li><code>public/</code> holds files that the browser loads as they are: icons, stylesheets, and later scripts and images. Anything in <code>public/</code> can be downloaded by anyone who knows its address.</li><li><code>server/</code> holds the code that runs on the server: routes, models, views and controllers. The browser never receives these files, only the HTML that the views produce.</li></ul><p>Download the icon, and save it as <code>public/icon.svg</code>. It is an <a href=https://developer.mozilla.org/en-US/docs/Web/SVG target=_blank>SVG</a> image of four squares.</p><p><a href=/downloads/icon.svg download=icon.svg>Download icon.svg</a></p><p><strong>public/icon.svg</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-xml data-lang=xml><span class=line><span class=cl><span class=nt>&lt;svg</span> <span class=na>xmlns=</span><span class=s>&#34;http://www.w3.org/2000/svg&#34;</span> <span class=na>viewBox=</span><span class=s>&#34;0 0 32 32&#34;</span><span class=nt>&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&lt;rect</span> <span class=na>x=</span><span class=s>&#34;4&#34;</span> <span class=na>y=</span><span class=s>&#34;4&#34;</span> <span class=na>width=</span><span class=s>&#34;10&#34;</span> <span class=na>height=</span><span class=s>&#34;10&#34;</span> <span class=nt>/&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&lt;rect</span> <span class=na>x=</span><span class=s>&#34;18&#34;</span> <span class=na>y=</span><span class=s>&#34;4&#34;</span> <span class=na>width=</span><span class=s>&#34;10&#34;</span> <span class=na>height=</span><span class=s>&#34;10&#34;</span> <span class=nt>/&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&lt;rect</span> <span class=na>x=</span><span class=s>&#34;4&#34;</span> <span class=na>y=</span><span class=s>&#34;18&#34;</span> <span class=na>width=</span><span class=s>&#34;10&#34;</span> <span class=na>height=</span><span class=s>&#34;10&#34;</span> <span class=nt>/&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&lt;rect</span> <span class=na>x=</span><span class=s>&#34;18&#34;</span> <span class=na>y=</span><span class=s>&#34;18&#34;</span> <span class=na>width=</span><span class=s>&#34;10&#34;</span> <span class=na>height=</span><span class=s>&#34;10&#34;</span> <span class=nt>/&gt;</span>
+</span></span><span class=line><span class=cl><span class=nt>&lt;/svg&gt;</span>
+</span></span></code></pre></td></tr></table></div></div><p>Save the file exactly as it is. If you type it yourself, keep the space before each <code>/></code>: that is how <code>deno fmt</code> formats the file, and <code>deno fmt --check</code> fails without it.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-plaintext data-lang=plaintext><span class=line><span class=cl>.
+</span></span><span class=line><span class=cl>├── db/
+</span></span><span class=line><span class=cl>│   └── seed.json
+</span></span><span class="line hl"><span class=cl>├── public/
+</span></span><span class="line hl"><span class=cl>│   └── icon.svg
+</span></span><span class=line><span class=cl>├── server/
+</span></span><span class=line><span class=cl>│   ├── controllers/
+</span></span><span class=line><span class=cl>│   ├── middleware/
+</span></span><span class=line><span class=cl>│   ├── models/
+</span></span><span class=line><span class=cl>│   ├── schema/
+</span></span><span class=line><span class=cl>│   ├── tools/
+</span></span><span class=line><span class=cl>│   ├── views/
+</span></span><span class=line><span class=cl>│   └── main.js
+</span></span><span class=line><span class=cl>├── tasks/
+</span></span><span class=line><span class=cl>├── deno.json
+</span></span><span class=line><span class=cl>└── README.md
+</span></span></code></pre></div><h3 id=link-the-icon>Link the icon</h3><p>Now tell the browser where the icon is. Add the highlighted line to the <code>&lt;head></code> of the layout, so that every page links it.</p><p><strong>server/views/layout.js</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=hl><span class=lnt>6
+</span></span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-Go-HTML-Template data-lang=Go-HTML-Template><span class=line><span class=cl>            <span class=p>&lt;</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=p>&lt;</span><span class=nt>meta</span> <span class=na>charset</span><span class=o>=</span><span class=s>&#34;utf-8&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=p>&lt;</span><span class=nt>title</span><span class=p>&gt;</span>${title}<span class=p>&lt;/</span><span class=nt>title</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=p>&lt;</span><span class=nt>meta</span> <span class=na>name</span><span class=o>=</span><span class=s>&#34;viewport&#34;</span> <span class=na>content</span><span class=o>=</span><span class=s>&#34;width=device-width, initial-scale=1&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=p>&lt;</span><span class=nt>link</span> <span class=na>rel</span><span class=o>=</span><span class=s>&#34;icon&#34;</span> <span class=na>href</span><span class=o>=</span><span class=s>&#34;/assets/icon.svg&#34;</span><span class=p>&gt;</span>
+</span></span><span class="line hl"><span class=cl>            <span class=p>&lt;/</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span></code></pre></td></tr></table></div></div><p><a href=https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel#icon target=_blank><code>rel="icon"</code></a> tells the browser that this link is the page&rsquo;s icon.</p><p>Reload the page.</p><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/icon-tab.webp alt="The home page in the browser window. The tab now shows a small icon of four black squares next to the title Home."><figcaption><p>The icon appears in the browser tab.</p></figcaption></figure><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/icon-network.webp alt="The Firefox developer tools Network panel for the home page. It lists a GET for / and a GET for icon.svg, both with status 200. There is no request for favicon.ico."><figcaption><p>The browser now asks for icon.svg, which loads with 200, and no longer asks for favicon.ico.</p></figcaption></figure><blockquote><p>Browsers remember site icons, sometimes even after a normal reload. If you still see the globe, or the old <code>404</code>, reload with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> on a Mac).</p></blockquote><h2 id=layout>Lay out the page: header, main and footer</h2><p>Sign in, so that the header and footer show everything they can.</p><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/icon-home-signedin.webp alt="The signed-in home page with no stylesheet. The Home link and the sign out button are stacked at the top left. Below them are the Home heading, Signed in as 'testUser1'., and then the footer lines Signed in as 'testUser1' and © CTEC3705, also stacked on the left. All the text is in a serif font, and the footer sits just under the content."><figcaption><p>Before: the page is a plain stack of elements in the browser&rsquo;s default look.</p></figcaption></figure><p>The layout already uses the <a href=https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header target=_blank><code>&lt;header></code></a>, <a href=https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/main target=_blank><code>&lt;main></code></a> and <a href=https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer target=_blank><code>&lt;footer></code></a> elements, but with no stylesheet the browser lays them out in its default way: each block under the one before, as wide as the window.
+The footer sits just under the content, half way up the window.</p><p>The layout&rsquo;s <code>&lt;header></code> has two children, the link to <code>/</code> and the <code>&lt;nav></code>.
+The <code>&lt;footer></code> has the signed-in message and the copyright.
+So we want the header and the footer to be rows, with one child at each end.</p><p>As with the icon, a stylesheet goes in <code>public/</code> and is linked from the layout.</p><p><strong>server/views/layout.js</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=hl><span class=lnt>7
+</span></span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-Go-HTML-Template data-lang=Go-HTML-Template><span class=line><span class=cl>            <span class=p>&lt;</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=p>&lt;</span><span class=nt>meta</span> <span class=na>charset</span><span class=o>=</span><span class=s>&#34;utf-8&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=p>&lt;</span><span class=nt>title</span><span class=p>&gt;</span>${title}<span class=p>&lt;/</span><span class=nt>title</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=p>&lt;</span><span class=nt>meta</span> <span class=na>name</span><span class=o>=</span><span class=s>&#34;viewport&#34;</span> <span class=na>content</span><span class=o>=</span><span class=s>&#34;width=device-width, initial-scale=1&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=p>&lt;</span><span class=nt>link</span> <span class=na>rel</span><span class=o>=</span><span class=s>&#34;icon&#34;</span> <span class=na>href</span><span class=o>=</span><span class=s>&#34;/assets/icon.svg&#34;</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl>                <span class=p>&lt;</span><span class=nt>link</span> <span class=na>rel</span><span class=o>=</span><span class=s>&#34;stylesheet&#34;</span> <span class=na>href</span><span class=o>=</span><span class=s>&#34;/assets/styles.css&#34;</span><span class=p>&gt;</span>
+</span></span><span class="line hl"><span class=cl>            <span class=p>&lt;/</span><span class=nt>head</span><span class=p>&gt;</span>
+</span></span></code></pre></td></tr></table></div></div><p>Create <strong>public/styles.css</strong>.</p><p><strong>public/styles.css</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span><span class=lnt>56
+</span><span class=lnt>57
+</span><span class=lnt>58
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-css data-lang=css><span class=line><span class=cl><span class=o>*</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>box-sizing</span><span class=p>:</span> <span class=kc>border-box</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=p>:</span><span class=nd>root</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--space-s</span><span class=p>:</span> <span class=mf>0.5</span><span class=kt>rem</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--space-m</span><span class=p>:</span> <span class=mi>1</span><span class=kt>rem</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>body</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>display</span><span class=p>:</span> <span class=kc>flex</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>flex-direction</span><span class=p>:</span> <span class=kc>column</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>min-height</span><span class=p>:</span> <span class=mi>100</span><span class=kt>vh</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>margin</span><span class=p>:</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>font-family</span><span class=p>:</span> <span class=n>system-ui</span><span class=p>,</span> <span class=kc>sans-serif</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>line-height</span><span class=p>:</span> <span class=mf>1.5</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>main</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>flex</span><span class=p>:</span> <span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>body</span> <span class=o>&gt;</span> <span class=nt>header</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>display</span><span class=p>:</span> <span class=kc>flex</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>align-items</span><span class=p>:</span> <span class=kc>center</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>justify-content</span><span class=p>:</span> <span class=kc>space-between</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>gap</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>m</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>padding</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>m</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>border-bottom</span><span class=p>:</span> <span class=mi>3</span><span class=kt>px</span> <span class=kc>solid</span> <span class=kc>currentColor</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>nav</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>display</span><span class=p>:</span> <span class=kc>flex</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>align-items</span><span class=p>:</span> <span class=kc>center</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>gap</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>m</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>main</span><span class=o>,</span>
+</span></span><span class=line><span class=cl><span class=nt>body</span> <span class=o>&gt;</span> <span class=nt>footer</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>padding</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>m</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>body</span> <span class=o>&gt;</span> <span class=nt>footer</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>display</span><span class=p>:</span> <span class=kc>flex</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>flex-wrap</span><span class=p>:</span> <span class=kc>wrap</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>justify-content</span><span class=p>:</span> <span class=kc>space-between</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>align-items</span><span class=p>:</span> <span class=kc>center</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>gap</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>s</span><span class=p>)</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>m</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>border-top</span><span class=p>:</span> <span class=mi>1</span><span class=kt>px</span> <span class=kc>solid</span> <span class=kc>currentColor</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>body</span> <span class=o>&gt;</span> <span class=nt>footer</span> <span class=nt>p</span><span class=p>:</span><span class=nd>last-child</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>margin-left</span><span class=p>:</span> <span class=kc>auto</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>body</span> <span class=o>&gt;</span> <span class=nt>footer</span> <span class=nt>p</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>margin</span><span class=p>:</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>Work through the stylesheet one rule at a time:</p><ul><li><a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing target=_blank><code>box-sizing: border-box</code></a> on every element makes a width or height include the padding and border, so a padded box fits inside its container instead of overflowing it.</li><li><a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:root target=_blank><code>:root</code></a> is the <code>&lt;html></code> element. Two <a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties target=_blank>custom properties</a>, <code>--space-s</code> and <code>--space-m</code>, name the spacing that repeats, so it can be changed in one place.</li><li>The <code>body</code> is a <a href=https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox target=_blank>flex</a> column that is at least as tall as the window (<a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/min-height target=_blank><code>min-height: 100vh</code></a>). <code>main</code> has <a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex target=_blank><code>flex: 1</code></a>, so it takes all the spare height and pushes the footer to the bottom.</li><li><code>body > header</code> is a flex row. <code>justify-content: space-between</code> puts the link at the left and the navigation at the right, and <code>align-items: center</code> lines them up vertically. The selector uses <code>></code> because each page&rsquo;s content can have a <code>&lt;header></code> of its own, like the one around the <code>Home</code> heading.</li><li><code>nav</code> is a flex row too, with a <a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap target=_blank><code>gap</code></a> between its links, ready for when there is more than one.</li><li>The footer is a row like the header. <code>flex-wrap: wrap</code> lets its lines move onto a second row on a narrow screen.</li><li>When nobody is signed in, the footer has only the copyright. <code>body > footer p:last-child</code> gives that paragraph <code>margin-left: auto</code>, which pushes it to the right. This selector is more specific than <code>body > footer p</code>, so its margin wins even though that rule comes later.</li></ul><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/layout-home.webp alt="The signed-in home page after the stylesheet. The header is a row with the Home link on the left and the sign out button on the right, above a thick dark line. The text is in a sans-serif font. The footer is at the bottom of the window, above a thin line, with Signed in as 'testUser1' on the left and © CTEC3705 on the right."><figcaption><p>After: the header and footer are rows, and the footer stays at the bottom of the window.</p></figcaption></figure><p>Sign out, and check that the copyright is still on the right.
+In the <strong>Network</strong> panel, <code>styles.css</code> should load from <code>/assets/</code> with a status of <code>200</code>.</p><p>The page has its structure, but it is still black text on white.</p><h2 id=colour-scheme>Add a colour scheme with custom properties and light-dark()</h2><p>We could write each colour directly where it is used.
+That works, but the same colour would be repeated in several rules, and a dark version would need a second copy of every rule.</p><p>Instead, name every colour once on <code>:root</code>, as we did for the spacing.
+Start with plain colours, which every browser understands. Add these to <code>:root</code>, above the spacing properties:</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-css data-lang=css><span class=line><span class=cl>    <span class=nt>--text</span><span class=o>:</span> <span class=p>#</span><span class=nn>1f2328</span><span class=o>;</span>
+</span></span><span class=line><span class=cl>    <span class=nt>--background</span><span class=o>:</span> <span class=p>#</span><span class=nn>f4f5f7</span><span class=o>;</span>
+</span></span><span class=line><span class=cl>    <span class=nt>--surface</span><span class=o>:</span> <span class=p>#</span><span class=nn>ffffff</span><span class=o>;</span>
+</span></span><span class=line><span class=cl>    <span class=nt>--highlight</span><span class=o>:</span> <span class=p>#</span><span class=nn>0b7a75</span><span class=o>;</span>
+</span></span><span class=line><span class=cl>    <span class=nt>--border</span><span class=o>:</span> <span class=p>#</span><span class=nn>d0d7de</span><span class=o>;</span>
+</span></span></code></pre></td></tr></table></div></div><p>Then use them. In <code>body</code>, add the text and background colours. In <code>body > header</code> and <code>body > footer</code>, add the <code>--surface</code> background, and change the border colours from <code>currentColor</code> to <code>--highlight</code> and <code>--border</code>:</p><p><strong>public/styles.css</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-css data-lang=css><span class=line><span class=cl><span class=nt>body</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>display</span><span class=p>:</span> <span class=kc>flex</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>flex-direction</span><span class=p>:</span> <span class=kc>column</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>min-height</span><span class=p>:</span> <span class=mi>100</span><span class=kt>vh</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>margin</span><span class=p>:</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>font-family</span><span class=p>:</span> <span class=n>system-ui</span><span class=p>,</span> <span class=kc>sans-serif</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>line-height</span><span class=p>:</span> <span class=mf>1.5</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>color</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>text</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>background</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=n>background</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>body</span> <span class=o>&gt;</span> <span class=nt>header</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>display</span><span class=p>:</span> <span class=kc>flex</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>align-items</span><span class=p>:</span> <span class=kc>center</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>justify-content</span><span class=p>:</span> <span class=kc>space-between</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>gap</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>m</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>padding</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>m</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>background</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=n>surface</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>border-bottom</span><span class=p>:</span> <span class=mi>3</span><span class=kt>px</span> <span class=kc>solid</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=n>highlight</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nt>body</span> <span class=o>&gt;</span> <span class=nt>footer</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>display</span><span class=p>:</span> <span class=kc>flex</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>flex-wrap</span><span class=p>:</span> <span class=kc>wrap</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>justify-content</span><span class=p>:</span> <span class=kc>space-between</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>align-items</span><span class=p>:</span> <span class=kc>center</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>gap</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>s</span><span class=p>)</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=kc>space</span><span class=o>-</span><span class=n>m</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>background</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=n>surface</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>border-top</span><span class=p>:</span> <span class=mi>1</span><span class=kt>px</span> <span class=kc>solid</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=n>border</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>Links are blue and underlined by default, which doesn&rsquo;t match. Make them take the colour of the text around them, and colour their underline with the highlight instead. Add this to the end of the stylesheet.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-css data-lang=css><span class=line><span class=cl><span class=nt>a</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>color</span><span class=p>:</span> <span class=kc>inherit</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>text-decoration-color</span><span class=p>:</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=n>highlight</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>text-decoration-thickness</span><span class=p>:</span> <span class=mi>2</span><span class=kt>px</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/colour-light.webp alt="The signed-in home page with the colour scheme, in light mode. The page background is light grey. The header and footer are white, the line under the header is teal, and the links are dark with teal underlines."><figcaption><p>The light colour scheme: a light grey page, white header and footer, and teal highlights.</p></figcaption></figure><h3 id=light-and-dark>Light and dark</h3><p>Many people set their system to dark mode, and a bright page is hard on the eyes for them.
+We want the page to follow that setting, without writing a second stylesheet.</p><p>Two additions do this. <a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme target=_blank><code>color-scheme: light dark</code></a> tells the browser that the page supports both modes, so it also draws scrollbars and form controls to match.
+<a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark target=_blank><code>light-dark()</code></a> takes two colours and picks the first in light mode and the second in dark mode.</p><p>Add <code>color-scheme</code> at the top of <code>:root</code>, and a second declaration for each colour, straight after its plain one:</p><p><strong>public/styles.css</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-css data-lang=css><span class=line><span class=cl><span class=p>:</span><span class=nd>root</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>color-scheme</span><span class=p>:</span> <span class=n>light</span> <span class=n>dark</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--text</span><span class=p>:</span> <span class=mh>#1f2328</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--text</span><span class=p>:</span> <span class=nf>light-dark</span><span class=p>(</span><span class=mh>#1f2328</span><span class=p>,</span> <span class=mh>#e6edf3</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--background</span><span class=p>:</span> <span class=mh>#f4f5f7</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--background</span><span class=p>:</span> <span class=nf>light-dark</span><span class=p>(</span><span class=mh>#f4f5f7</span><span class=p>,</span> <span class=mh>#0d1117</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--surface</span><span class=p>:</span> <span class=mh>#ffffff</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--surface</span><span class=p>:</span> <span class=nf>light-dark</span><span class=p>(</span><span class=mh>#ffffff</span><span class=p>,</span> <span class=mh>#161b22</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--highlight</span><span class=p>:</span> <span class=mh>#0b7a75</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--highlight</span><span class=p>:</span> <span class=nf>light-dark</span><span class=p>(</span><span class=mh>#0b7a75</span><span class=p>,</span> <span class=mh>#3fb8b0</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--border</span><span class=p>:</span> <span class=mh>#d0d7de</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--border</span><span class=p>:</span> <span class=nf>light-dark</span><span class=p>(</span><span class=mh>#d0d7de</span><span class=p>,</span> <span class=mh>#30363d</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--space-s</span><span class=p>:</span> <span class=mf>0.5</span><span class=kt>rem</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nv>--space-m</span><span class=p>:</span> <span class=mi>1</span><span class=kt>rem</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>Why write each colour twice? When two declarations set the same property, the later one wins, unless the browser doesn&rsquo;t understand it.
+A browser that doesn&rsquo;t support <code>light-dark()</code> skips the second declaration and keeps the plain colour above it.
+So the plain colours are a fallback, and the page still looks right in older browsers.</p><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/colour-dark.webp alt="The signed-in home page with the colour scheme, in dark mode. The page background is very dark, the text is light, and the header and footer are a slightly lighter dark. The line under the header and the link underlines are a lighter teal."><figcaption><p>The same stylesheet in dark mode: light-dark() picks the second colour of each pair.</p></figcaption></figure><p>Change your system, or the browser&rsquo;s, appearance setting between light and dark, and reload. The page should follow.
+To try this without changing your system, the developer tools can pretend: in Chrome, open the <strong>Rendering</strong> panel and set <strong>Emulate CSS prefers-color-scheme</strong>.</p><h2 id=focus-ring>Add a themed keyboard focus ring</h2><p>Sign in, click on the page, then press <kbd>Tab</kbd> to move through the links and the <strong>sign out</strong> button.</p><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/focus-default.webp alt="The signed-in home page in light mode. The Home link in the header has keyboard focus, shown by the browser's default thick black outline."><figcaption><p>Before: keyboard focus is shown with the browser&rsquo;s default outline, which doesn&rsquo;t match the colour scheme.</p></figcaption></figure><p>The browser draws its own outline around the focused element. It works, but it doesn&rsquo;t match the colours we have just chosen.</p><p><a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus target=_blank><code>:focus</code></a> matches an element whenever it has focus.
+<a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible target=_blank><code>:focus-visible</code></a> matches when the browser decides that the focus should be shown, which is typically when the user is using the keyboard.
+So a <code>:focus-visible</code> rule shows a ring for keyboard users, who need it to know where they are, without leaving a ring behind when someone clicks a link or button with the mouse.</p><p>Add this after the <code>:root</code> rule:</p><p><strong>public/styles.css</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-css data-lang=css><span class=line><span class=cl><span class=p>:</span><span class=nd>focus-visible</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>outline</span><span class=p>:</span> <span class=mi>2</span><span class=kt>px</span> <span class=kc>solid</span> <span class=nf>var</span><span class=p>(</span><span class=o>--</span><span class=n>highlight</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>outline-offset</span><span class=p>:</span> <span class=mi>2</span><span class=kt>px</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>The <a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline target=_blank><code>outline</code></a> is drawn in the teal <code>--highlight</code>, and <a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline-offset target=_blank><code>outline-offset</code></a> moves it 2px away from the element, so the ring is clearly separate from it.
+Unlike a border, an outline doesn&rsquo;t take up space, so nothing moves when it appears.</p><p>Also add <a href=https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/accent-color target=_blank><code>accent-color</code></a> at the end of <code>:root</code>, so that native controls such as checkboxes and radio buttons use the same teal:</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-css data-lang=css><span class=line><span class=cl>    <span class=nt>accent-color</span><span class=o>:</span> <span class=nt>var</span><span class=o>(</span><span class=nt>--highlight</span><span class=o>);</span>
+</span></span></code></pre></td></tr></table></div></div><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/focus-ring.webp alt="The signed-in home page in light mode. The Home link in the header has keyboard focus, shown by a thin teal outline with a small gap between the outline and the link."><figcaption><p>After: keyboard focus is a teal ring, separate from the link.</p></figcaption></figure><figure><img src=/pr-preview/pr-3/week-1-server-first-task-board/files-and-layout/images/focus-ring-dark.webp alt="The signed-in home page in dark mode. The Home link in the header has keyboard focus, shown by a thin light teal outline with a small gap between the outline and the link."><figcaption><p>In dark mode the ring uses the lighter teal from light-dark().</p></figcaption></figure><p>Press <kbd>Tab</kbd> again to move the ring to <strong>sign out</strong>, then click the <strong>Home</strong> link with the mouse. The ring should not stay on it.</p><h2 id=conclusion>Conclusion</h2><p>Every page now has a site icon, a layout, a colour scheme that follows the user&rsquo;s light or dark setting, and a focus ring to match.</p><ul><li>Files in <code>public/</code> are served at <code>/assets/</code>. Code in <code>server/</code> stays on the server.</li><li>The <code>&lt;link rel="icon"></code> in the layout tells the browser where the icon is, so it no longer asks for <code>/favicon.ico</code>.</li><li>Flexbox makes the body a column with the footer at the bottom, and the header and footer rows.</li><li>Colours and spacing are named once as custom properties. <code>color-scheme</code> and <code>light-dark()</code> add a dark mode, and the plain colours before each <code>light-dark()</code> are the fallback.</li><li><code>:focus-visible</code> shows a themed ring for keyboard focus.</li></ul><p>In the next exercise, <strong>Forms and flash</strong>, we will style the sign-in and sign-up forms and the flash messages.</p></section></main><footer><p>This exercise was created by <span class=author>Dr Graeme Stuart</span></p><nav class=pagination></nav><p id=theme><a target=_blank href=https://github.com/ggstuart/module>module theme
+</a>by ggstuart</p></footer></body></html>
