@@ -23,16 +23,14 @@ By the end of this exercise you should be able to:
 
 ## Getting started {#getting-started}
 
-Start from the starter code for this exercise, and run it as the README describes:
+1. Install [Deno][Deno install] if you haven't already.
+2. Get the starter code from the [deno-starter](https://github.com/CTEC3705/deno-starter) repository. There are two ways to do this:
+   - With GitHub: click **Use this template** to make your own copy of the repository, then clone your copy with `git clone`.
+   - Without GitHub: click **Code**, then **Download ZIP**, and unzip the file.
 
-```bash {linenos=false}
-deno task db:reset
-deno task dev
-```
-
-Then open [http://localhost:8000][home].
-
-Sign in as **testUser1** with the password **testUser1!**. There is also **testUser2** / **testUser2!**.
+   Using git gives you a history of your work, and a backup of it.
+3. Open the folder in your editor and in a terminal. Run `deno task db:reset`, then `deno task dev`, and open <http://localhost:8000>.
+4. Sign in as `testUser1` with the password `testUser1!`. There is also `testUser2` / `testUser2!`.
 
 {{<figure src="images/starter-home.webp" alt="The starter home page in the browser window, signed out. The tab shows the browser's default globe icon. The Home and sign in links are stacked at the top left, and the Home heading, a sentence and the copyright line follow underneath. Everything is in the browser's default serif font." caption="The starter, before this exercise: no site icon, and no stylesheet.">}}
 
@@ -413,7 +411,7 @@ Every page now has a site icon, a layout, a colour scheme that follows the user'
 
 In the next exercise, **Forms and flash**, we will style the sign-in and sign-up forms and the flash messages.
 
-[home]: http://localhost:8000
+[Deno install]: https://docs.deno.com/runtime/getting_started/installation/
 [favicon]: https://developer.mozilla.org/en-US/docs/Glossary/Favicon
 [404]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404
 [200]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/200
