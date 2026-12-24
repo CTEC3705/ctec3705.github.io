@@ -62,7 +62,7 @@ Commit your work after every step that works.
 
 Open the home page, then open the developer tools and look at the **Network** panel. Reload the page.
 
-{{<figure src="images/starter-network.webp" alt="The starter home page in Firefox, with the developer tools Network panel below it. The panel lists two requests: a GET for /, with status 200, and a GET for favicon.ico, with status 404 in purple." caption="The Network panel shows a second request, for favicon.ico, which the server answers with 404 Not Found.">}}
+{{<figure src="images/starter-network.webp" alt="The Firefox developer tools Network panel for the starter home page. It lists two requests: a GET for /, with status 200, and a GET for favicon.ico, with status 404 in purple." caption="The Network panel shows a second request, for favicon.ico, which the server answers with 404 Not Found.">}}
 
 The page itself loaded fine, with [`200 OK`][200], but there is a second request for `/favicon.ico` that failed with [`404 Not Found`][404].
 Browsers ask every site for [`/favicon.ico`][favicon] unless the page tells them where its icon is.
@@ -148,7 +148,7 @@ Reload the page.
 
 {{<figure src="images/icon-tab.webp" alt="The home page in the browser window. The tab now shows a small icon of four black squares next to the title Home." caption="The icon appears in the browser tab.">}}
 
-{{<figure src="images/icon-network.webp" alt="The home page with the developer tools Network panel below it. The panel lists a GET for / and a GET for icon.svg, both with status 200. There is no request for favicon.ico." caption="The browser now asks for icon.svg, which loads with 200, and no longer asks for favicon.ico.">}}
+{{<figure src="images/icon-network.webp" alt="The Firefox developer tools Network panel for the home page. It lists a GET for / and a GET for icon.svg, both with status 200. There is no request for favicon.ico." caption="The browser now asks for icon.svg, which loads with 200, and no longer asks for favicon.ico.">}}
 
 > Browsers remember site icons, sometimes even after a normal reload. If you still see the globe, or the old `404`, reload with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> on a Mac).
 
